@@ -1,0 +1,30 @@
+{
+  "id": "patronus-night",
+  "name": "守护神·夜幕",
+  "nameEn": "Patronus Night",
+  "version": "0.1.1",
+  "status": "multi-platform",
+  "style": "dark",
+  "sourceImage": "12月27日.png",
+  "palette": {
+    "moonlight": "#9FC3DE",
+    "lantern": "#F0A868",
+    "night": "#0B131A",
+    "panel": "#162531",
+    "text": "#EAF2F8"
+  },
+  "packages": {
+    "workbuddy": {
+      "path": "packages/workbuddy",
+      "status": "ready",
+      "install": "slot:theme-tpnzvm-1798192025000 (设置→外观→庄周捕蝶)"
+    },
+    "dsh": {
+      "repo": "https://github.com/EvilJoker/foyege-malfoy-theme",
+      "package": "dsh-theme-malfoy",
+      "status": "external",
+      "note": "DSH 适配包是独立 npm/GitHub 仓库，资产真源在父库 design/ 与 assets/"
+    }
+  },
+  "description": "以守护神鹿剪影与灯笼暖光为灵感的深蓝夜幕皮肤：月光 #9FC3DE、灯笼暖光 #F0A868、夜空 #0B131A。"
+}

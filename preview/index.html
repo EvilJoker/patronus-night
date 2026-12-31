@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy 主题方案 Demo · 12月27日</title>
+<style>
+  :root{
+    --page-bg:#06090c;
+    --page-text:#e7eef4;
+    --page-muted:#93a5b4;
+    --line:rgba(255,255,255,.08);
+    --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    --sans:"PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--sans);
+    background:
+      radial-gradient(900px 520px at 88% -10%, rgba(240,168,104,.09), transparent 65%),
+      radial-gradient(900px 620px at 6% 0%, rgba(120,165,200,.10), transparent 65%),
+      var(--page-bg);
+    color:var(--page-text);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1240px;margin:0 auto;padding:40px 28px 72px;}
+
+  /* ---------- header ---------- */
+  .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.22em;color:#8ea4b6;text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6;}
+  h1{font-size:30px;line-height:1.25;font-weight:650;letter-spacing:-.01em;margin:14px 0 12px;color:#f2f6fa;}
+  h1 em{font-style:normal;color:#ffc98f;}
+  .lede{max-width:820px;margin:0;color:#9db0c0;font-size:14px;line-height:1.75;}
+  .lede code{font-family:var(--mono);font-size:12.5px;background:rgba(159,195,222,.10);color:#cfe2f2;padding:1px 6px;border-radius:5px;border:1px solid rgba(159,195,222,.12);}
+  .lede b{color:#d8e5ef;font-weight:600;}
+
+  /* ---------- picker cards ---------- */
+  .picker{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 16px;}
+  .pick{
+    position:relative;text-align:left;cursor:pointer;color:inherit;font-family:inherit;
+    padding:16px 16px 14px;border-radius:14px;border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+    transition:border-color .2s, background .2s, box-shadow .2s, transform .2s;
+    --pk:#9fc3de;
+  }
+  .pick:hover{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045);transform:translateY(-1px);}
+  .pick.on{border-color:var(--pk);box-shadow:0 0 0 3px color-mix(in srgb, var(--pk) 16%, transparent), 0 14px 34px rgba(0,0,0,.3);background:rgba(255,255,255,.05);}
+  .pick-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .pick-tag{display:flex;align-items:center;gap:8px;}
+  .pick-letter{font:700 11px/1 var(--mono);width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:color-mix(in srgb, var(--pk) 18%, transparent);color:var(--pk);border:1px solid color-mix(in srgb, var(--pk) 32%, transparent);}
+  .pick-state{font-size:11px;color:var(--page-muted);padding:3px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.08);}
+  .pick.on .pick-state{color:#0b1117;background:var(--pk);border-color:transparent;font-weight:600;}
+  .pick-name{font-size:16px;font-weight:650;letter-spacing:.01em;color:#eef4f9;}
+  .pick-sub{font-size:12px;color:var(--page-muted);margin-left:6px;font-weight:400;}
+  .pick-desc{font-size:12.5px;line-height:1.6;color:#93a6b6;margin:8px 0 12px;min-height:40px;}
+  .pick-sw{display:flex;align-items:center;gap:6px;}
+  .pick-sw i{width:15px;height:15px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:block;}
+
+  /* ---------- stage ---------- */
+  .stage-outer{transition:opacity .25s;}
+  .stage-outer.flip{opacity:.25;}
+
+  /* ===== mock window base ===== */
+  .window{
+    position:relative;width:100%;height:730px;overflow:hidden;border-radius:16px;
+    display:grid;grid-template-columns:236px 1fr;
+    font-family:var(--sans);
+    box-shadow:0 34px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.07);
+    background:var(--win-bg,#0a1117);
+    color:var(--text);
+    transition:background .35s, color .35s;
+    --text:#eaf2f8;--muted:#9db0bf;
+    --sb-bg:rgba(8,13,18,.62);--sb-border:rgba(170,205,230,.14);
+    --sb-text:#c6d6e2;--sb-muted:#7c92a3;--sb-hover:rgba(170,205,230,.06);
+    --sb-active-bg:rgba(240,168,104,.14);--sb-active-text:#ffe3cb;--sb-active-bar:#f0a868;
+    --accent:#9fc3de;--warm:#f0a868;--topbar-bg:rgba(8,14,20,.42);--topbar-border:rgba(170,205,230,.10);
+    --bubble-user-bg:rgba(240,168,104,.16);--bubble-user-border:rgba(240,168,104,.34);--bubble-user-fg:#ffe9d6;
+    --ai-text:#eaf2f8;--ai-name:#eef5fa;--ai-time:#8da3b4;
+    --code-bg:rgba(5,10,14,.72);--code-border:rgba(170,205,230,.14);--code-text:#d7e5f0;--code-str:#f3b786;--code-com:#8199ab;
+    --chip-bg:rgba(170,205,230,.10);--chip-border:rgba(170,205,230,.16);--chip-fg:#cfe0ee;
+    --composer-bg:rgba(10,17,24,.62);--composer-border:rgba(170,205,230,.24);--composer-focus:rgba(240,168,104,.55);
+    --send-bg:linear-gradient(135deg,#ffc58c,#ec9350);--send-fg:#221207;
+    --hint:#8ea2b2;
+  }
+  body[data-scheme="b"] .window{
+    --win-bg:#0a1116;
+    --text:#e9f0f5;--muted:#93a5b4;
+    --sb-bg:#090f14;--sb-border:rgba(255,255,255,.06);
+    --sb-text:#b9c7d3;--sb-muted:#738696;--sb-hover:rgba(255,255,255,.045);
+    --sb-active-bg:rgba(240,163,99,.12);--sb-active-text:#ffe2c4;--sb-active-bar:#f0a35e;
+    --accent:#f0a35e;--warm:#f0a35e;--topbar-bg:rgba(9,15,20,.78);--topbar-border:rgba(255,255,255,.06);
+    --bubble-user-bg:#1c2a35;--bubble-user-border:rgba(255,255,255,.07);--bubble-user-fg:#e3edf5;
+    --ai-text:#e7eff5;--ai-name:#f0f5f9;--ai-time:#778b9b;
+    --code-bg:#0c141b;--code-border:rgba(255,255,255,.07);--code-text:#d3e0eb;--code-str:#f3b786;--code-com:#6f8597;
+    --chip-bg:#15212b;--chip-border:rgba(255,255,255,.06);--chip-fg:#c6d5e1;
+    --composer-bg:rgba(18,27,35,.92);--composer-border:rgba(255,255,255,.09);--composer-focus:rgba(240,163,99,.5);
+    --send-bg:linear-gradient(135deg,#ffbe83,#dd8647);--send-fg:#1d1108;
+    --hint:#748797;
+  }
+  body[data-scheme="c"] .window{
+    --win-bg:#070e15;
+    --text:#eaf3fb;--muted:#8ea6ba;
+    --sb-bg:rgba(7,14,21,.94);--sb-border:rgba(169,201,228,.10);
+    --sb-text:#bfd2e1;--sb-muted:#6e8598;--sb-hover:rgba(169,201,228,.06);
+    --sb-active-bg:rgba(169,201,228,.12);--sb-active-text:#eaf5ff;--sb-active-bar:#a9c9e4;
+    --accent:#a9c9e4;--warm:#a9c9e4;--topbar-bg:rgba(7,13,20,.55);--topbar-border:rgba(169,201,228,.10);
+    --bubble-user-bg:rgba(169,201,228,.14);--bubble-user-border:rgba(169,201,228,.26);--bubble-user-fg:#e8f3fb;
+    --ai-text:#ecf4fb;--ai-name:#f2f8fd;--ai-time:#7f97aa;
+    --code-bg:rgba(6,11,17,.76);--code-border:rgba(169,201,228,.13);--code-text:#d6e6f4;--code-str:#b9d7ef;--code-com:#7791a6;
+    --chip-bg:rgba(169,201,228,.08);--chip-border:rgba(169,201,228,.16);--chip-fg:#cfe2f2;
+    --composer-bg:rgba(9,16,24,.68);--composer-border:rgba(169,201,228,.22);--composer-focus:rgba(169,201,228,.55);
+    --send-bg:linear-gradient(135deg,#e8f3fc,#9dc2df);--send-fg:#0a1622;
+    --hint:#7d93a6;
+  }
+
+  /* ===== background layer ===== */
+  .bg{
+    position:absolute;inset:-2%;z-index:0;pointer-events:none;
+    background:url('wallpaper.png') 62% 40%/cover no-repeat;
+    transition:opacity .45s, filter .45s;
+  }
+  body[data-scheme="a"] .bg{opacity:1;filter:saturate(1.06) contrast(1.02);}
+  body[data-scheme="b"] .bg{inset:0;opacity:.16;filter:blur(26px) saturate(.7);transform:scale(1.1);background-position:70% 55%;}
+  body[data-scheme="c"] .bg{filter:grayscale(.9) brightness(.8) contrast(1.06);background-position:62% 42%;}
+  body[data-scheme="c"] .bg::after{
+    content:"";position:absolute;inset:0;background:#5a8fb9;mix-blend-mode:color;opacity:.66;
+  }
+
+  /* ===== sidebar ===== */
+  .sb{
+    position:relative;z-index:2;display:flex;flex-direction:column;min-width:0;
+    background:var(--sb-bg);border-right:1px solid var(--sb-border);
+    padding:14px 10px 12px;
+    color:var(--sb-text);
+    transition:background .35s, border-color .35s, color .35s;
+  }
+  body[data-scheme="a"] .sb{backdrop-filter:blur(20px) saturate(125%);-webkit-backdrop-filter:blur(20px) saturate(125%);}
+  body[data-scheme="c"] .sb{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+  .sb-head{display:flex;align-items:center;justify-content:space-between;padding:2px 8px 12px;}
+  .brand{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:650;letter-spacing:.01em;color:#f1f6fa;}
+  .brand-mark{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#0d141a;background:var(--warm);box-shadow:0 0 16px color-mix(in srgb, var(--warm) 40%, transparent);}
+  .brand-mark svg{width:13px;height:13px;display:block;}
+  .sb-ic{opacity:.5;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;}
+  .sb-label{font-size:10.5px;letter-spacing:.08em;color:var(--sb-muted);padding:9px 8px 6px;font-weight:500;}
+  .sb-group{display:flex;flex-direction:column;gap:2px;}
+  .sb-item{
+    position:relative;display:flex;align-items:center;gap:8px;height:31px;padding:0 8px;border-radius:8px;
+    font-size:12.5px;color:var(--sb-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .sb-item svg{width:14px;height:14px;flex:none;opacity:.75;}
+  .sb-item .dot{margin-left:auto;width:5px;height:5px;border-radius:50%;background:var(--warm);opacity:.85;flex:none;}
+  .sb-item.active{background:var(--sb-active-bg);color:var(--sb-active-text);font-weight:550;}
+  .sb-item.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--sb-active-bar);}
+  .sb-item.active svg{opacity:1;color:var(--sb-active-bar);}
+  .sb-chats{margin-top:2px;display:flex;flex-direction:column;gap:2px;flex:1;min-height:0;overflow:hidden;}
+  .sb-chat{
+    position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;height:30px;padding:0 9px;border-radius:8px;
+    font-size:12px;color:var(--sb-text);white-space:nowrap;
+  }
+  .sb-chat span:first-child{overflow:hidden;text-overflow:ellipsis;}
+  .sb-chat .tm{font-size:10.5px;color:var(--sb-muted);flex:none;}
+  .sb-chat.active{background:var(--sb-active-bg);color:var(--sb-active-text);font-weight:550;}
+  .sb-chat.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--sb-active-bar);}
+  .sb-chat.active .tm{color:var(--warm);}
+  .sb-foot{display:flex;align-items:center;gap:9px;padding:10px 6px 2px;margin-top:8px;border-top:1px solid var(--sb-border);}
+  .sb-foot .ava{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;background:linear-gradient(135deg,#5a7b96,#314a5f);}
+  .sb-foot .who{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+  .sb-foot .who b{font-size:12px;font-weight:550;color:#e9f0f6;}
+  .sb-foot .who span{font-size:10px;color:var(--sb-muted);}
+  .sb-foot .gear{margin-left:auto;opacity:.5;width:15px;height:15px;}
+
+  /* ===== main ===== */
+  .main{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+  .main::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;transition:background .45s, opacity .45s;}
+  body[data-scheme="a"] .main::before{
+    background:
+      linear-gradient(90deg, rgba(6,11,16,.88) 0%, rgba(7,12,17,.58) 28%, rgba(7,12,17,.14) 60%, rgba(6,10,14,.16) 78%, rgba(6,10,14,.46) 100%),
+      linear-gradient(180deg, rgba(6,10,14,.55) 0%, rgba(6,10,14,0) 20%, rgba(6,10,14,0) 52%, rgba(5,9,13,.84) 100%);
+  }
+  body[data-scheme="b"] .main::before{
+    background:
+      radial-gradient(620px 400px at 90% 96%, rgba(240,160,96,.11), transparent 65%),
+      radial-gradient(720px 430px at 18% 0%, rgba(127,166,196,.08), transparent 65%),
+      rgba(11,17,23,.93);
+  }
+  body[data-scheme="c"] .main::before{
+    background:
+      radial-gradient(560px 360px at 60% 4%, rgba(190,224,248,.24), transparent 70%),
+      linear-gradient(90deg, rgba(6,12,19,.86) 0%, rgba(8,15,23,.60) 42%, rgba(7,14,21,.74) 100%),
+      linear-gradient(180deg, rgba(6,12,19,.40) 0%, rgba(6,12,19,0) 22%, rgba(5,10,16,0) 55%, rgba(4,9,14,.86) 100%);
+  }
+  .topbar{
+    position:relative;z-index:2;height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;background:var(--topbar-bg);border-bottom:1px solid var(--topbar-border);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    transition:background .35s, border-color .35s;
+  }
+  .crumbs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#dce8f2;font-weight:500;}
+  .crumbs .dotc{width:6px;height:6px;border-radius:50%;background:var(--warm);box-shadow:0 0 10px var(--warm);}
+  .top-actions{display:flex;align-items:center;gap:8px;}
+  .tbtn{font-size:11.5px;color:#c4d3e0;padding:4px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);}
+  .thread{
+    position:relative;z-index:2;flex:1;overflow:hidden;
+    padding:18px 26px 0;
+  }
+  .thread-in{max-width:706px;margin:0 auto;}
+  .daysep{text-align:center;font-size:10.5px;color:var(--muted);opacity:.8;margin:2px 0 14px;letter-spacing:.04em;}
+  .row{display:flex;gap:10px;margin-bottom:16px;}
+  .row.user{justify-content:flex-end;align-items:flex-start;}
+  .row.ai{align-items:flex-start;}
+  .ava{width:28px;height:28px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;font-size:11px;font-weight:600;}
+  .ava.u{background:linear-gradient(135deg,#54748f,#2c4257);color:#eaf3fb;border:1px solid rgba(255,255,255,.12);}
+  .ava.p{border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 14%, transparent),0 0 16px color-mix(in srgb, var(--accent) 35%, transparent);}
+  .ava.p img{width:100%;height:100%;object-fit:cover;display:block;}
+  .bubble-user{
+    max-width:440px;padding:10px 14px;border-radius:14px 4px 14px 14px;
+    background:var(--bubble-user-bg);border:1px solid var(--bubble-user-border);color:var(--bubble-user-fg);
+    font-size:13px;line-height:1.65;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:background .35s, border-color .35s, color .35s;
+  }
+  .ai-body{flex:1;min-width:0;}
+  .ai-name{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:650;color:var(--ai-name);margin-bottom:5px;}
+  .ai-name span{font-size:10.5px;font-weight:400;color:var(--ai-time);}
+  .ai-text{
+    display:inline;font-size:13px;line-height:1.7;color:var(--ai-text);
+    text-shadow:0 1px 12px rgba(0,0,0,.45);
+  }
+  body[data-scheme="b"] .ai-text, body[data-scheme="c"] .ai-text{text-shadow:none;}
+  .ai-card{margin-top:10px;border-radius:12px;overflow:hidden;}
+  body[data-scheme="b"] .ai-text{display:block;}
+  .code{
+    border-radius:11px;border:1px solid var(--code-border);background:var(--code-bg);overflow:hidden;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 12px 30px rgba(0,0,0,.22);
+    transition:background .35s, border-color .35s;
+  }
+  .code-head{display:flex;align-items:center;gap:8px;padding:7px 12px;font:500 10.5px/1 var(--mono);color:var(--code-com);border-bottom:1px solid var(--code-border);letter-spacing:.02em;}
+  .code-head .dots{display:flex;gap:4px;margin-right:2px;}
+  .code-head .dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45;display:block;}
+  .code pre{margin:0;padding:10px 13px 11px;font:500 11.5px/1.75 var(--mono);color:var(--code-text);white-space:pre;overflow:hidden;}
+  .code .v{color:var(--code-str);}
+  .code .c{color:var(--code-com);}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--chip-fg);
+    padding:4px 9px;border-radius:99px;background:var(--chip-bg);border:1px solid var(--chip-border);
+    transition:background .35s, border-color .35s, color .35s;
+  }
+  .pill i{width:8px;height:8px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.2);}
+
+  /* composer */
+  .composer{position:relative;z-index:2;flex:none;padding:6px 26px 12px;}
+  .cmp-wrap{max-width:706px;margin:0 auto;}
+  .cmp-box{
+    border-radius:17px;border:1px solid var(--composer-border);background:var(--composer-bg);
+    backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%);
+    padding:12px 13px 9px;box-shadow:0 18px 44px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06);
+    transition:background .35s, border-color .35s;
+  }
+  .cmp-input{font-size:13px;color:var(--muted);padding:1px 3px 9px;}
+  .cmp-bar{display:flex;align-items:center;justify-content:space-between;}
+  .cmp-left{display:flex;align-items:center;gap:6px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 8px;border-radius:8px;
+    font-size:11px;color:var(--chip-fg);background:var(--chip-bg);border:1px solid var(--chip-border);
+  }
+  .chip svg{width:11px;height:11px;display:block;}
+  .send{
+    width:31px;height:31px;border-radius:50%;border:none;display:grid;place-items:center;cursor:default;
+    background:var(--send-bg);color:var(--send-fg);
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--warm) 16%, transparent), 0 8px 18px rgba(0,0,0,.32);
+    transition:background .35s, color .35s;
+  }
+  .send svg{width:15px;height:15px;display:block;}
+  .cmp-hint{text-align:center;font-size:10.5px;color:var(--hint);margin-top:8px;opacity:.85;}
+
+  /* ---------- description panels ---------- */
+  .scheme-desc{display:none;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:20px;}
+  body[data-scheme="a"] .scheme-desc[data-s="a"],
+  body[data-scheme="b"] .scheme-desc[data-s="b"],
+  body[data-scheme="c"] .scheme-desc[data-s="c"]{display:grid;}
+  .panel{
+    border-radius:14px;border:1px solid var(--line);padding:16px 16px 14px;
+    background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  }
+  .panel h3{margin:0 0 12px;font-size:11px;letter-spacing:.14em;color:#8ea4b6;font-weight:600;text-transform:uppercase;font-family:var(--mono);}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px 14px;}
+  .sw{display:flex;align-items:center;gap:8px;}
+  .sw i{width:26px;height:26px;border-radius:8px;display:block;border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);}
+  .sw b{display:block;font-size:12px;font-weight:550;color:#e6eef5;line-height:1.3;}
+  .sw span{display:block;font:500 10.5px/1.3 var(--mono);color:#8ba0b2;}
+  .panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .panel li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.65;color:#aebfcc;}
+  .panel li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--warm);opacity:.8;}
+  .panel li b{color:#e4edf5;font-weight:600;}
+  .panel.good li::before{background:#7fc79a;}
+  .panel.bad li::before{background:#d98b74;}
+
+  .foot{
+    margin-top:22px;border-radius:14px;border:1px dashed rgba(159,195,222,.22);
+    padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    background:rgba(159,195,222,.045);font-size:12.5px;color:#a8bac8;line-height:1.6;
+  }
+  .foot b{color:#e3eef6;font-weight:600;}
+  .foot .kbd{font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.14);color:#cfdeea;}
+
+  @media (max-width:960px){
+    .picker{grid-template-columns:1fr;}
+    .pick-desc{min-height:0;}
+    .scheme-desc{grid-template-columns:1fr;}
+    .window{height:680px;grid-template-columns:200px 1fr;}
+    .page{padding:28px 16px 56px;}
+  }
+</style>
+</head>
+<body data-scheme="a">
+  <div class="page">
+    <header>
+      <div class="eyebrow">WORKBUDDY THEME · 方案预览 DEMO</div>
+      <h1>以《12月27日.png》为灵感的 3 套主题</h1>
+      <p class="lede">从壁纸里取色：夜空底 <code>#0B131A</code>、月光银蓝 <code>#9FC3DE</code>、灯笼暖光 <code>#F0A868</code>。下面模拟 WorkBuddy 的侧栏 + 对话 + 输入框。点击卡片切换方案——<b>这里只是预览 demo，尚未改动任何 WorkBuddy 配置</b>。</p>
+    </header>
+
+    <section class="picker" role="tablist" aria-label="主题方案">
+      <button class="pick on" data-pick="a" style="--pk:#f0a868" aria-selected="true">
+        <div class="pick-top">
+          <div class="pick-tag"><span class="pick-letter">A</span></div>
+          <span class="pick-state">预览中</span>
+        </div>
+        <div class="pick-name">守护神·夜幕<span class="pick-sub">沉浸全屏</span></div>
+        <div class="pick-desc">壁纸铺满主界面，深色玻璃 + 暖光焦点，电影感最强。</div>
+        <div class="pick-sw"><i style="background:#0b131a"></i><i style="background:#162531"></i><i style="background:#9fc3de"></i><i style="background:#f0a868"></i><i style="background:#eaf2f8"></i></div>
+      </button>
+      <button class="pick" data-pick="b" style="--pk:#f0a35e" aria-selected="false">
+        <div class="pick-top">
+          <div class="pick-tag"><span class="pick-letter">B</span></div>
+          <span class="pick-state">点击预览</span>
+        </div>
+        <div class="pick-name">灯笼暗夜<span class="pick-sub">克制暗色</span></div>
+        <div class="pick-desc">近乎纯色深蓝黑，壁纸退成 16% 虚化底纹，最省眼。</div>
+        <div class="pick-sw"><i style="background:#0a1116"></i><i style="background:#15212b"></i><i style="background:#7fa6c4"></i><i style="background:#f0a35e"></i><i style="background:#e9f0f5"></i></div>
+      </button>
+      <button class="pick" data-pick="c" style="--pk:#a9c9e4" aria-selected="false">
+        <div class="pick-top">
+          <div class="pick-tag"><span class="pick-letter">C</span></div>
+          <span class="pick-state">点击预览</span>
+        </div>
+        <div class="pick-name">银蓝冷光<span class="pick-sub">冷调单色</span></div>
+        <div class="pick-desc">壁纸转成银蓝单色，只用守护神的冷光，不放暖色。</div>
+        <div class="pick-sw"><i style="background:#070e15"></i><i style="background:#122131"></i><i style="background:#a9c9e4"></i><i style="background:#4f7fa3"></i><i style="background:#eaf3fb"></i></div>
+      </button>
+    </section>
+
+    <section class="stage-outer" id="stageOuter">
+      <div class="window" role="img" aria-label="WorkBuddy 主题效果模拟">
+        <div class="bg"></div>
+
+        <!-- Sidebar -->
+        <aside class="sb">
+          <div class="sb-head">
+            <div class="brand">
+              <span class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l2.3 7.9 7.9 2.3-7.9 2.3L12 22.2l-2.3-7.9L1.8 12l7.9-2.3z"/></svg>
+              </span>
+              <span>WorkBuddy</span>
+            </div>
+            <span class="sb-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></svg></span>
+          </div>
+
+          <div class="sb-label">分组</div>
+          <nav class="sb-group">
+            <div class="sb-item active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+              <span>夜航工作台</span><span class="dot"></span>
+            </div>
+            <div class="sb-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+              <span>读书笔记</span><span class="dot"></span>
+            </div>
+            <div class="sb-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+              <span>灵感收集</span>
+            </div>
+            <div class="sb-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+              <span>归档</span>
+            </div>
+            <div class="sb-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/></svg>
+              <span>工具箱</span>
+            </div>
+          </nav>
+
+          <div class="sb-label">会话</div>
+          <nav class="sb-chats">
+            <div class="sb-chat active"><span>制作 WorkBuddy 主题</span><span class="tm">现在</span></div>
+            <div class="sb-chat"><span>整理本周阅读清单</span><span class="tm">3天前</span></div>
+            <div class="sb-chat"><span>周末出行计划</span><span class="tm">昨天</span></div>
+            <div class="sb-chat"><span>学习 CSS 渐变与动画</span><span class="tm">周五</span></div>
+            <div class="sb-chat"><span>给桌面换一张新壁纸</span><span class="tm">12-27</span></div>
+            <div class="sb-chat"><span>整理常用提示词</span><span class="tm">12-27</span></div>
+          </nav>
+
+          <div class="sb-foot">
+            <div class="ava">林</div>
+            <div class="who"><b>林晓</b><span>夜航工作台</span></div>
+            <svg class="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01A1.7 1.7 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+          <header class="topbar">
+            <div class="crumbs"><span class="dotc"></span>制作 WorkBuddy 主题</div>
+            <div class="top-actions">
+              <span class="tbtn">分享</span>
+              <span class="tbtn">···</span>
+            </div>
+          </header>
+
+          <div class="thread">
+            <div class="thread-in">
+              <div class="daysep">今天 16:24</div>
+
+              <div class="row user">
+                <div class="bubble-user">用这张图给 WorkBuddy 做一套主题，暗色系，文字要看得清。</div>
+                <div class="ava u">林</div>
+              </div>
+
+              <div class="row ai">
+                <div class="ava p"><img src="patronus.jpg" alt=""></div>
+                <div class="ai-body">
+                  <div class="ai-name">WorkBuddy <span>16:24</span></div>
+                  <div class="ai-text">可以。这套把壁纸铺进主界面、左侧压暗保证文字清晰；主色取月光银蓝，灯笼的暖光只留给发送键和选中态。</div>
+                  <div class="ai-card">
+                    <div class="code">
+                      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span>theme.css</div>
+                      <pre><span class="c">/* 月光 · 主色 */</span>
+--wb-accent-blue: <span class="v">#9FC3DE</span>;
+<span class="c">/* 灯笼 · 暖光焦点 */</span>
+--wb-accent-orange: <span class="v">#F0A868</span>;
+--wb-bg-primary: <span class="v">rgba(8, 14, 20, 0.72)</span>;</pre>
+                    </div>
+                    <div class="chips">
+                      <span class="pill"><i style="background:#9fc3de"></i>月光银蓝 #9FC3DE</span>
+                      <span class="pill"><i style="background:#f0a868"></i>灯笼暖光 #F0A868</span>
+                      <span class="pill"><i style="background:#0b131a"></i>深夜底 #0B131A</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer">
+            <div class="cmp-wrap">
+              <div class="cmp-box">
+                <div class="cmp-input">发消息给 WorkBuddy…</div>
+                <div class="cmp-bar">
+                  <div class="cmp-left">
+                    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="chip">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>自动
+                    </span>
+                    <span class="chip">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z"/></svg>深度思考
+                    </span>
+                  </div>
+                  <button class="send" aria-label="发送">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="cmp-hint">内容由 AI 生成，请核实重要信息</div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- descriptions -->
+    <section class="scheme-desc" data-s="a">
+      <div class="panel">
+        <h3>配色 · Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#9fc3de"></i><div><b>主色 · 月光银蓝</b><span>#9FC3DE</span></div></div>
+          <div class="sw"><i style="background:#f0a868"></i><div><b>焦点 · 灯笼暖金</b><span>#F0A868</span></div></div>
+          <div class="sw"><i style="background:#0b131a"></i><div><b>底色 · 夜幕</b><span>#0B131A</span></div></div>
+          <div class="sw"><i style="background:#162531"></i><div><b>面板 · 深蓝灰</b><span>#162531</span></div></div>
+          <div class="sw"><i style="background:#eaf2f8"></i><div><b>文字</b><span>#EAF2F8</span></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>设计要点</h3>
+        <ul>
+          <li>壁纸<b>铺满主界面</b>，默认构图自然露出守护神与右下角人物、灯笼。</li>
+          <li>左侧 <b>88% → 14%</b> 渐变遮罩，保证侧栏和正文的对比度。</li>
+          <li>侧栏 <b>62% 半透明 + 20px 模糊</b>玻璃；发送键 / 选中条 / 字符串用暖金。</li>
+        </ul>
+      </div>
+      <div class="panel good">
+        <h3>优点 · 代价</h3>
+        <ul>
+          <li><b>+</b> 氛围最足，一张图把主题气质拉满。</li>
+          <li><b>+</b> 暖冷双色，层次最好看。</li>
+          <li><b>−</b> 长文阅读时背景略抢戏，需要靠遮罩压暗。</li>
+          <li>适合：喜欢沉浸感，首页 + 短对话为主。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="scheme-desc" data-s="b">
+      <div class="panel">
+        <h3>配色 · Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#f0a35e"></i><div><b>主色 · 暖琥珀</b><span>#F0A35E</span></div></div>
+          <div class="sw"><i style="background:#7fa6c4"></i><div><b>副色 · 雾蓝</b><span>#7FA6C4</span></div></div>
+          <div class="sw"><i style="background:#0a1116"></i><div><b>底色 · 墨夜</b><span>#0A1116</span></div></div>
+          <div class="sw"><i style="background:#15212b"></i><div><b>面板 · 深石板</b><span>#15212B</span></div></div>
+          <div class="sw"><i style="background:#e9f0f5"></i><div><b>文字</b><span>#E9F0F5</span></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>设计要点</h3>
+        <ul>
+          <li>主区 <b>93% 不透明</b>深色，壁纸只做 <b>16% 模糊底纹</b>，不干扰阅读。</li>
+          <li>右下角保留一点灯笼的<b>暖色径向光</b>，提醒这张图的来源。</li>
+          <li>交互色统一暖琥珀；发送键实色、对比度最高。</li>
+        </ul>
+      </div>
+      <div class="panel good">
+        <h3>优点 · 代价</h3>
+        <ul>
+          <li><b>+</b> 最耐看、最省眼，写代码 / 长对话首选。</li>
+          <li><b>+</b> 最接近原生暗色主题，适配风险最低。</li>
+          <li><b>−</b> 图片存在感最低，氛围感弱。</li>
+          <li>适合：干活为主，长时间盯屏。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="scheme-desc" data-s="c">
+      <div class="panel">
+        <h3>配色 · Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#a9c9e4"></i><div><b>主色 · 守护神银蓝</b><span>#A9C9E4</span></div></div>
+          <div class="sw"><i style="background:#4f7fa3"></i><div><b>辅色 · 深海蓝</b><span>#4F7FA3</span></div></div>
+          <div class="sw"><i style="background:#070e15"></i><div><b>底色 · 蓝黑</b><span>#070E15</span></div></div>
+          <div class="sw"><i style="background:#122131"></i><div><b>面板 · 冷石板</b><span>#122131</span></div></div>
+          <div class="sw"><i style="background:#eaf3fb"></i><div><b>文字</b><span>#EAF3FB</span></div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>设计要点</h3>
+        <ul>
+          <li>壁纸<b>去饱和 + 蓝色叠色</b>，变成一张银蓝单色调底图。</li>
+          <li>侧栏实色蓝黑；主区顶部加一束<b>银蓝径向光</b>呼应守护神。</li>
+          <li>发送键银白渐变；气泡 / 代码块 / 选中态<b>全部冷色系</b>，零暖色。</li>
+        </ul>
+      </div>
+      <div class="panel good">
+        <h3>优点 · 代价</h3>
+        <ul>
+          <li><b>+</b> 冷峻统一，高级感最强，不打乱图片构图。</li>
+          <li><b>+</b> 界面干净，图片只当氛围底纹。</li>
+          <li><b>−</b> 少了灯笼的暖意，整体偏冷清。</li>
+          <li>适合：偏爱蓝黑 / 冷淡风。</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="foot">
+      <span><b>选好后怎么落地：</b>告诉我方案编号（也可以混搭，比如 A 的全屏背景 + C 的冷色）。我再按 WorkBuddy 皮肤包规范生成 <code>skin.v2.css</code> + 图片资源 + 可导入主题包，备份现有主题后再应用，随时可回滚。也可以先用 <span class="kbd">←</span> <span class="kbd">→</span> 或点击上方卡片切换预览。</span>
+    </div>
+  </div>
+
+<script>
+  const picks = [...document.querySelectorAll('.pick')];
+  const outer = document.getElementById('stageOuter');
+  function setScheme(s, flip){
+    document.body.dataset.scheme = s;
+    picks.forEach(b => {
+      const on = b.dataset.pick === s;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on);
+      b.querySelector('.pick-state').textContent = on ? '预览中' : '点击预览';
+    });
+    if (flip){
+      outer.classList.add('flip');
+      setTimeout(() => outer.classList.remove('flip'), 140);
+    }
+  }
+  picks.forEach(b => b.addEventListener('click', () => setScheme(b.dataset.pick, true)));
+  window.addEventListener('keydown', e => {
+    const order = ['a','b','c'];
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      const cur = document.body.dataset.scheme;
+      let i = order.indexOf(cur);
+      i = e.key === 'ArrowRight' ? (i + 1) % 3 : (i + 2) % 3;
+      setScheme(order[i], true);
+    }
+  });
+  if (location.hash && ['a','b','c'].includes(location.hash.slice(1))) setScheme(location.hash.slice(1));
+</script>
+</body>
+</html>

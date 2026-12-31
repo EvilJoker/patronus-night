@@ -1,0 +1,1479 @@
+/* =========================================================================
+   WorkBuddy 皮肤：守护神·夜幕 (Patronus Night)  ·  theme id: patronus-night
+   灵感：12月27日.png  ·  底色 #0B131A / 月光 #9FC3DE / 灯笼暖光 #F0A868
+   结构：1) 全量 token 暗色重映射  2) 核心变量覆盖  3) 组件层（壁纸/侧栏/输入区）
+   ========================================================================= */
+
+/* ---------- 1. Token remap: light -> 守护神夜幕 ---------- */
+:root, body, .cr-theme, .cb-chat, body.light, body.dark, .light, .dark, .cb-light, .cb-dark,
+html.cb-dark, html.cb-light, [data-theme="light"], [data-theme="dark"],
+html[data-skin], .light .cbChat, .cb-light .cbChat, .cbChat.light, .cbChat.dark,
+.light .cr-theme, .cr-theme[data-cr-theme=light], .cr-theme[data-cr-theme=dark],
+:root.light, :root.dark, body[data-vscode-theme-name],
+body[data-vscode-theme-name="IDE Light"], body[data-vscode-theme-name="IDE Night"] {
+  --cb-bg-primary: var(--wb-skin-ui-canvas) !important;
+  --cb-bg-secondary: var(--wb-skin-ui-inset) !important;
+  --cb-bg-tertiary: var(--wb-skin-ui-canvas) !important;
+  --cb-content-background: var(--wb-skin-ui-inset) !important;
+  --cb-vscode-input-background: var(--wb-skin-ui-inset) !important;
+  --cb-main-area-background: #0e1820 !important;
+  --cb-colleagues-remote-chip-bg: #14232f !important;
+  --cb-colleagues-remote-chip-border: #172936 !important;
+  --cb-colleagues-remote-chip-fg: #eaf2f8e6 !important;
+  --cb-user-bubble-bg: #14232f !important;
+  --cb-user-bubble-color: #eaf2f8e6 !important;
+  --cb-markdown-table-border-color: #eaf2f814 !important;
+  --cb-markdown-table-cell-bg: #0e1820 !important;
+  --cb-markdown-table-header-bg: #14232f !important;
+  --cb-markdown-code-block-bg: #14232f !important;
+  --cb-markdown-code-block-border: #12202b !important;
+  --cb-markdown-code-block-header-bg: #14232f !important;
+  --cb-markdown-border-color: #12202b !important;
+  --cb-text-primary: #eaf2f8e6 !important;
+  --cb-text-secondary: #eaf2f8b3 !important;
+  --cb-text-link: #9fc3de !important;
+  --cb-button-primary: #9fc3de !important;
+  --cb-button-primary-foreground: #0b1620 !important;
+  --cb-main-area-border-color: #12202b !important;
+  --cb-main-area-box-shadow: 0 16px 40px -8px rgba(0,0,0,.55), 0 2px 8px -2px rgba(0,0,0,.35) !important;
+  --cb-skeleton-base: #9fc3de1a !important;
+  --cb-skeleton-highlight: #9fc3de33 !important;
+  --cb-stroke-secondary: var(--wb-skin-ui-border-soft) !important;
+  --cb-panel-bg-primary: #0e1820 !important;
+  --cb-colleague-card-chat-bg: #0a1117 !important;
+  --cb-vscode-list-hoverBackground: var(--wb-skin-ui-hover) !important;
+  --cb-vscode-descriptionForeground: #eaf2f8b3 !important;
+  --cb-popover-border: var(--wb-skin-ui-border-soft) !important;
+  --cb-dropdown-bg-color: #0e1820 !important;
+  --cb-input-border-color: var(--wb-skin-ui-border-soft) !important;
+  --cb-vscode-panel-border: #12202b !important;
+  --cb-shadow-popover: 0 16px 40px -8px rgba(0,0,0,.55), 0 2px 8px -2px rgba(0,0,0,.35) !important;
+  --vscode-editor-background: #0e1820 !important;
+  --vscode-editor-foreground: #eaf2f8e6 !important;
+  --vscode-input-background: var(--wb-skin-ui-inset) !important;
+  --vscode-input-border: #12202b !important;
+  --vscode-button-background: #9fc3de !important;
+  --vscode-button-foreground: #0b1620 !important;
+  --vscode-textLink-foreground: #9fc3de !important;
+  --vscode-widget-border: #12202b !important;
+  --wb-accent-blue: #9fc3de !important;
+  --wb-accent-blue-soft: #b9d6ea14 !important;
+  --wb-accent-cyan: #8fb4cf !important;
+  --wb-accent-cyan-soft: #8fb4cf0f !important;
+  --wb-accent-link-soft: #9fc3de24 !important;
+  --wb-accent-link-soft-hover: #7fa6c21f !important;
+  --wb-accent-orange: #f0a868 !important;
+  --wb-accent-orange-soft: #f0a86814 !important;
+  --wb-accent-pink: #9fc3de !important;
+  --wb-accent-purple: #9fc3de !important;
+  --wb-accent-purple-light: #274051 !important;
+  --wb-accent-purple-soft: #9fc3de14 !important;
+  --wb-accent-teal: #9fc3de !important;
+  --wb-accent-unread: #9fc3de !important;
+  --wb-accent-violet: #8fb4cf !important;
+  --wb-accent-violet-soft: #8fb4cf0f !important;
+  --wb-activity-blue-10: #8fb4cf1a !important;
+  --wb-activity-blue-15: #8fb4cf26 !important;
+  --wb-activity-card-action-fg: #0b1620e6 !important;
+  --wb-activity-card-border: #eaf2f80d !important;
+  --wb-activity-card-close-default: #a9bccb59 !important;
+  --wb-activity-card-close-hover: #a9bccba6 !important;
+  --wb-activity-card-dark-bg: #22323f !important;
+  --wb-activity-green-15: #9fc3de26 !important;
+  --wb-activity-green-20: #9fc3de33 !important;
+  --wb-activity-green-25: #9fc3de40 !important;
+  --wb-activity-green-40: #9fc3de66 !important;
+  --wb-alert-error-text: #d93a33 !important;
+  --wb-alert-info-bg: #0e1820 !important;
+  --wb-alert-info-text: #897a65 !important;
+  --wb-alert-success-bg: #12202b !important;
+  --wb-alert-success-text: #7fa6c2 !important;
+  --wb-alert-warning-bg: #fbf1c9 !important;
+  --wb-alert-warning-text: #b8960f !important;
+  --wb-apps-toggle-color: #22201e40 !important;
+  --wb-apps-toggle-color-hover: #22201e73 !important;
+  --wb-apps-toggle-line-dark: #12202b14 !important;
+  --wb-apps-toggle-line-dark-hover: #12202b26 !important;
+  --wb-avatar-bg: #9fc3de !important;
+  --wb-avatar-bg-accent: #b0a596 !important;
+  --wb-avatar-bg-fallback-2: #8fb4cf !important;
+  --wb-avatar-bg-fallback-6: #b9d6ea !important;
+  --wb-badge-doc: #9fc3de !important;
+  --wb-badge-gold: #c7a516 !important;
+  --wb-badge-gold-bg: #f0a868 !important;
+  --wb-badge-gold-fg: #7a6604 !important;
+  --wb-badge-img: #f0a868 !important;
+  --wb-badge-pending-bg: #3c3936 !important;
+  --wb-badge-pending-fg: #0b1620 !important;
+  --wb-badge-sheet: #9fc3de !important;
+  --wb-badge-success-bg: #9fc3de22 !important;
+  --wb-badge-success-fg: #7fa6c2 !important;
+  --wb-badge-warning-bg: #050505 !important;
+  --wb-badge-warning-fg: #d4a017 !important;
+  --wb-bg-action: #9fc3de !important;
+  --wb-bg-active: var(--wb-skin-ui-selected) !important;
+  --wb-bg-badge-on-image: #0000003d !important;
+  --wb-bg-badge-on-image-active: #0000007a !important;
+  --wb-bg-badge-on-image-hover: #0000005c !important;
+  --wb-bg-blue-soft: #8fb4cf0a !important;
+  --wb-bg-card: #0e1820 !important;
+  --wb-bg-card-action: #9fc3dee6 !important;
+  --wb-bg-card-hover: var(--wb-skin-ui-hover) !important;
+  --wb-bg-card-strong: var(--wb-skin-ui-inset) !important;
+  --wb-bg-connector-figma: #d19147 !important;
+  --wb-bg-connector-github: #31a354 !important;
+  --wb-bg-connector-gmail: #cb904d !important;
+  --wb-bg-connector-google-docs: #80766b !important;
+  --wb-bg-connector-google-drive: #f3b434 !important;
+  --wb-bg-connector-google-sheets: #d8a56a !important;
+  --wb-bg-connector-linear: #dbad79 !important;
+  --wb-bg-connector-notion: #deb382 !important;
+  --wb-bg-connector-slack: #f97316 !important;
+  --wb-bg-content: var(--wb-skin-ui-canvas) !important;
+  --wb-bg-elevated: var(--wb-skin-ui-card) !important;
+  --wb-bg-error-hover: #ff6b611f !important;
+  --wb-bg-error-hover-dark: #ff6b611a !important;
+  --wb-bg-error-soft: #12202b !important;
+  --wb-bg-error-subtle: #12202b !important;
+  --wb-bg-error-vivid-soft: #d93a331a !important;
+  --wb-bg-error-vivid-subtle: #d93a3314 !important;
+  --wb-bg-favorite-soft: #b9d6ea14 !important;
+  --wb-bg-focus-soft: #9fc3de1a !important;
+  --wb-bg-gold-end: #8f7220 !important;
+  --wb-bg-gold-start: #c2ab5f !important;
+  --wb-bg-green-soft: #9fc3de14 !important;
+  --wb-bg-hover: var(--wb-skin-ui-hover) !important;
+  --wb-bg-hover-light: var(--wb-skin-ui-hover) !important;
+  --artifact-tab-active-bg: #14232f !important;
+  --wb-bg-info: #0e1820 !important;
+  --wb-bg-input-inset: var(--wb-skin-ui-inset) !important;
+  --wb-bg-inset-strong: var(--wb-skin-ui-inset) !important;
+  --wb-bg-inverse: #9fc3de !important;
+  --wb-bg-item-selected: var(--wb-skin-ui-selected) !important;
+  --wb-bg-modal: #0e1820 !important;
+  --wb-bg-overlay: #eaf2f866 !important;
+  --wb-bg-overlay-dropzone: #22323fb3 !important;
+  --wb-bg-overlay-elevated: #3c3936c7 !important;
+  --wb-bg-overlay-on-dark: #0c151d0d !important;
+  --wb-bg-pill-active: #9fc3de !important;
+  --wb-bg-pill-active-hover: #b9d6ea !important;
+  --wb-bg-pill-hover: #cdc7bf !important;
+  --wb-bg-popover: #0e1820 !important;
+  --wb-bg-primary: #0e1820 !important;
+  --wb-bg-row-selected: var(--wb-skin-ui-selected) !important;
+  --wb-bg-scrim-light: #0c151dcc !important;
+  --wb-bg-secondary: var(--wb-skin-ui-canvas) !important;
+  --wb-bg-skeleton: #9fc3de1a !important;
+  --wb-bg-skeleton-highlight: #9fc3de33 !important;
+  --wb-bg-slate: #9fc3de !important;
+  --wb-bg-success-soft: #172936 !important;
+  --wb-bg-success-soft-dark: #9fc3de26 !important;
+  --wb-bg-success-vivid-soft: #9fc3de1a !important;
+  --wb-bg-surface-overlay-soft: #eaf2f80a !important;
+  --wb-bg-surface-overlay-strong: #eaf2f814 !important;
+  --wb-bg-tab-active: #9fc3de !important;
+  --wb-bg-tertiary: var(--wb-skin-ui-inset) !important;
+  --wb-bg-tooltip: #eaf2f8e6 !important;
+  --wb-bg-warning-soft-strong: #f0a86829 !important;
+  --wb-bg-warning-subtle: #12202b !important;
+  --wb-bg-warning-vivid-soft: #f0a8681a !important;
+  --wb-border-action: #c7d6e2 !important;
+  --wb-border-card: #eaf2f814 !important;
+  --wb-border-control: var(--wb-skin-ui-border) !important;
+  --wb-border-default: var(--wb-skin-ui-border-soft) !important;
+  --wb-border-drag-indicator: #9fc3de !important;
+  --wb-border-error: #ffcac7 !important;
+  --wb-border-error-subtle: #ffcac7 !important;
+  --wb-border-error-vivid-subtle: #d93a3333 !important;
+  --wb-border-faint: #eaf2f81a !important;
+  --wb-border-focus: #eaf2f8bf !important;
+  --wb-border-hover: #eaf2f829 !important;
+  --wb-border-info: #12202b !important;
+  --wb-border-input: var(--wb-skin-ui-border) !important;
+  --wb-border-mask: #eaf2f81a !important;
+  --wb-border-popover: #eaf2f80f !important;
+  --wb-border-popover-strong: #eaf2f83d !important;
+  --wb-border-strong: var(--wb-skin-ui-border) !important;
+  --wb-border-subtle: var(--wb-skin-ui-border-soft) !important;
+  --wb-border-subtle-soft: var(--wb-skin-ui-border-soft) !important;
+  --wb-border-teams: #9fc3de !important;
+  --wb-border-tooltip: #274051 !important;
+  --wb-border-warning: #f5e2a0 !important;
+  --wb-border-warning-subtle: #f5e2a0 !important;
+  --wb-border-weak: #eaf2f80a !important;
+  --wb-brand-accent: #9fc3de !important;
+  --wb-brand-accent-bg: #12202b !important;
+  --wb-brand-bright: #9fc3de !important;
+  --wb-brand-primary: #9fc3de !important;
+  --wb-brand-primary-deep: #5f86a2 !important;
+  --wb-brand-primary-subtle: #9fc3de1f !important;
+  --wb-brand-soft: #bcb3a7 !important;
+  --wb-brand-wechat-green: #0bc160 !important;
+  --wb-brand-wechat-green-connected: #07c160 !important;
+  --wb-brand-wechat-green-hover: #07a152 !important;
+  --wb-button-cancel-bg: #172936 !important;
+  --wb-button-confirm-bg: #eaf2f8e6 !important;
+  --wb-button-danger-bg: #ff6b64 !important;
+  --wb-button-danger-bg-active: #ff847e !important;
+  --wb-button-danger-bg-disabled: #ffc0bc !important;
+  --wb-button-danger-bg-hover: #ff847e !important;
+  --wb-button-danger-bg-soft-active: #ff6b6129 !important;
+  --wb-button-danger-bg-soft-hover: #ff6b6114 !important;
+  --wb-button-danger-border: #ff6b61 !important;
+  --wb-button-danger-border-disabled: #ffc0bc !important;
+  --wb-button-danger-fg: #ff6b61 !important;
+  --wb-button-danger-fg-disabled: #ffc0bc !important;
+  --wb-button-danger-fg-on-solid: #0b1620 !important;
+  --wb-button-danger-fg-on-solid-disabled: #0b1620 !important;
+  --wb-button-ghost-bg: #eaf2f800 !important;
+  --wb-button-ghost-bg-active: var(--wb-skin-ui-selected) !important;
+  --wb-button-ghost-bg-hover: var(--wb-skin-ui-hover) !important;
+  --wb-button-ghost-fg: #eaf2f8e6 !important;
+  --wb-button-ghost-fg-active: #b6c8d6 !important;
+  --wb-button-ghost-fg-disabled: #eaf2f84d !important;
+  --wb-button-ghost-fg-hover: #b6c8d6 !important;
+  --wb-button-grey-bg: #172936 !important;
+  --wb-button-grey-bg-active: var(--wb-skin-ui-selected) !important;
+  --wb-button-grey-bg-disabled: #12202b !important;
+  --wb-button-grey-bg-hover: var(--wb-skin-ui-hover) !important;
+  --wb-button-grey-fg: #eaf2f8e6 !important;
+  --wb-button-grey-fg-disabled: #eaf2f84d !important;
+  --wb-button-inverse-bg-active: #7fa6c2 !important;
+  --wb-button-inverse-bg-hover: #b9d6ea !important;
+  --wb-button-inverse-fg-disabled: #0c151d99 !important;
+  --wb-button-link-bg: #eaf2f800 !important;
+  --wb-button-link-bg-active: #eaf2f800 !important;
+  --wb-button-link-bg-disabled: #eaf2f800 !important;
+  --wb-button-link-bg-hover: #eaf2f800 !important;
+  --wb-button-link-fg: #9fc3de !important;
+  --wb-button-link-fg-disabled: #bcb3a7 !important;
+  --wb-button-link-fg-hover: #b6c8d6 !important;
+  --wb-button-loading-danger-fg: #ffc0bc !important;
+  --wb-button-loading-danger-fg-on-solid: #0b1620 !important;
+  --wb-button-loading-ghost-fg: #eaf2f8 !important;
+  --wb-button-loading-grey-fg: #eaf2f8 !important;
+  --wb-button-loading-link-fg: #9fc3de !important;
+  --wb-button-loading-primary-fg: #0c151d !important;
+  --wb-button-loading-secondary-fg: #eaf2f8 !important;
+  --wb-button-login-bg: #9fc3de !important;
+  --wb-button-login-bg-active: #7fa6c2 !important;
+  --wb-button-login-bg-hover: #b9d6ea !important;
+  --wb-button-primary-bg: #9fc3dee6 !important;
+  --wb-button-primary-bg-active: #7fa6c2e6 !important;
+  --wb-button-primary-bg-disabled: #9fc3de33 !important;
+  --wb-button-primary-bg-hover: #b9d6eae6 !important;
+  --wb-button-primary-fg: #0c151d !important;
+  --wb-button-primary-fg-disabled: #0c151d !important;
+  --wb-button-secondary-bg: #0e1820 !important;
+  --wb-button-secondary-bg-active: var(--wb-skin-ui-selected) !important;
+  --wb-button-secondary-bg-hover: var(--wb-skin-ui-hover) !important;
+  --wb-button-secondary-bg-disabled: #0c151d !important;
+  --wb-button-secondary-fg: #eaf2f8e6 !important;
+  --wb-button-secondary-fg-disabled: #eaf2f84d !important;
+  --wb-button-secondary-fg-hover: #b6c8d6 !important;
+  --wb-button-secondary-fg-hover-inverse: #0c151d !important;
+  --wb-button-secondaryfill-bg-hover: var(--wb-skin-ui-hover) !important;
+  --wb-button-soft-bg: #eaf2f814 !important;
+  --wb-button-soft-bg-hover: #9fc3de1f !important;
+  --wb-button-success-bg: #9fc3de !important;
+  --wb-button-success-bg-hover: #6e6558 !important;
+  --wb-card-selected-bg: var(--wb-skin-ui-selected) !important;
+  --wb-card-selected-border: #12202b !important;
+  --wb-check-checkmark: #0c151d !important;
+  --wb-checkbox-bg-default: #eaf2f800 !important;
+  --wb-checkbox-bg-selected: #eaf2f8bf !important;
+  --wb-checkbox-border-default: #eaf2f833 !important;
+  --wb-checkbox-border-hover: #eaf2f880 !important;
+  --wb-checkbox-border-selected: #eaf2f8bf !important;
+  --wb-checkbox-icon-selected: #12202b !important;
+  --wb-claw-text-dingtalk: #3a66ac !important;
+  --wb-claw-text-feishu: #08356a !important;
+  --wb-claw-text-link: #7fa6c2 !important;
+  --wb-claw-text-link-hover: #9fc3de !important;
+  --wb-claw-text-qq: #7b1fa2 !important;
+  --wb-claw-text-wechat: #2e7d32 !important;
+  --wb-claw-text-wecom: #274b85 !important;
+  --wb-claw-text-yuanbao: #274b85 !important;
+  --wb-code-border-input: #12202b33 !important;
+  --wb-code-syntax-error: #d93a33 !important;
+  --wb-code-syntax-function: #2c4f87 !important;
+  --wb-code-syntax-keyword: #8d5d26 !important;
+  --wb-code-syntax-number: #953800 !important;
+  --wb-code-syntax-string: #08356a !important;
+  --wb-color-accent-brand: #9fc3de !important;
+  --wb-color-bg-card-default: #172936 !important;
+  --wb-color-bg-card-hover: var(--wb-skin-ui-hover) !important;
+  --wb-color-bg-input: #eaf2f80a !important;
+  --wb-color-bg-modal: #0e1820 !important;
+  --wb-color-bg-primary-active: var(--wb-skin-ui-selected) !important;
+  --wb-color-bg-primary-default: var(--wb-skin-ui-inset) !important;
+  --wb-color-bg-primary-hover: var(--wb-skin-ui-hover) !important;
+  --wb-color-bg-primary-hover-strong: var(--wb-skin-ui-hover) !important;
+  --wb-color-bg-secondary-default: #0e1820 !important;
+  --wb-color-bg-secondary-hover-active: var(--wb-skin-ui-inset) !important;
+  --wb-color-border-focus: #eaf2f8bf !important;
+  --wb-color-border-primary: var(--wb-skin-ui-border) !important;
+  --wb-color-border-secondary: var(--wb-skin-ui-border-soft) !important;
+  --wb-color-border-solid: var(--wb-skin-ui-border) !important;
+  --wb-color-border-tertiary: var(--wb-skin-ui-border-soft) !important;
+  --wb-color-mask-color: #eaf2f899 !important;
+  --wb-color-mask-strong: #eaf2f8cc !important;
+  --wb-color-text-brand-active: #9fc3de !important;
+  --wb-color-text-brand-default: #9fc3de !important;
+  --wb-color-text-brand-disabled: #b3aca3 !important;
+  --wb-color-text-brand-focus: #9fc3de !important;
+  --wb-color-text-brand-hover: #7fa6c2 !important;
+  --wb-color-text-disabled: #eaf2f84d !important;
+  --wb-color-text-error-active: #b42c2a !important;
+  --wb-color-text-error-default: #ff6b61 !important;
+  --wb-color-text-error-disabled: #ffc0bc !important;
+  --wb-color-text-error-focus: #ff8f89 !important;
+  --wb-color-text-error-hover: #ff6b64 !important;
+  --wb-color-text-hint: #eaf2f84d !important;
+  --wb-color-text-link-default: #9fc3de !important;
+  --wb-color-text-link-hover: #22323f !important;
+  --wb-color-text-on-scrim-light: #eaf2f86b !important;
+  --wb-color-text-placeholder: #7fa6c2 !important;
+  --wb-color-text-primary: #eaf2f8e6 !important;
+  --wb-color-text-secondary: #eaf2f8b3 !important;
+  --wb-color-text-solid: rgba(0, 0, 0, 0.9) !important;
+  --wb-color-text-success-active: #7fa6c2 !important;
+  --wb-color-text-success-default: #9fc3de !important;
+  --wb-color-text-success-disabled: #12202b !important;
+  --wb-color-text-success-focus: #bab3aa !important;
+  --wb-color-text-success-hover: #6e6558 !important;
+  --wb-color-text-tertiary: #eaf2f880 !important;
+  --wb-color-text-warning-default: #f0a868 !important;
+  --wb-color-text-warning-hover: #f0cd42 !important;
+  --wb-connector-amber: #2c4f87 !important;
+  --wb-connector-amber-bg: #12202b !important;
+  --wb-connector-blue: #3a66ac !important;
+  --wb-connector-blue-bg: #12202b !important;
+  --wb-connector-green: #3a66ac !important;
+  --wb-connector-green-bg: #12202b !important;
+  --wb-connector-orange: #f97316 !important;
+  --wb-connector-orange-bg: #12202b !important;
+  --wb-connector-purple: #4573b8 !important;
+  --wb-connector-purple-bg: #12202b !important;
+  --wb-connector-red: #ff6b61 !important;
+  --wb-connector-red-bg: #12202b !important;
+  --wb-connector-sky: #2e6fc0 !important;
+  --wb-connector-sky-bg: #12202b !important;
+  --wb-connector-slate: #3a66ac !important;
+  --wb-connector-slate-bg: #12202b !important;
+  --wb-control-checkbox-selected-bg: #eaf2f8e6 !important;
+  --wb-control-checkbox-selected-fg: #0c151d !important;
+  --wb-control-selected-bg: var(--wb-skin-ui-accent) !important;
+  --wb-control-selected-bg-hover: var(--wb-skin-ui-selected) !important;
+  --wb-control-selected-fg: #0c151d !important;
+  --wb-discover-text-expert: #9fc3de !important;
+  --wb-dropdown-bg-color: #0e1820 !important;
+  --wb-dropdown-border-color: #eaf2f814 !important;
+  --wb-error: #ff6b61 !important;
+  --wb-error-foreground: #ff6b61 !important;
+  --wb-favorite-bg-soft: #b9d6ea0f !important;
+  --wb-home-bg-primary: var(--wb-skin-ui-canvas) !important;
+  --wb-home-bg-secondary: var(--wb-skin-ui-canvas) !important;
+  --wb-home-composer-arrow-fg: #b6c8d6 !important;
+  --wb-home-composer-card-bg: #0e1820 !important;
+  --wb-home-composer-chip-bg-hover: #14232f !important;
+  --wb-icon-default: #b6c8d6 !important;
+  --wb-icon-folder: #b6c8d6 !important;
+  --wb-icon-muted: #8e8c88 !important;
+  --wb-icon-primary: #b6c8d6 !important;
+  --wb-icon-secondary: #a9bccb !important;
+  --wb-icon-tertiary: #7d7b77 !important;
+  --wb-info: #9fc3de !important;
+  --wb-menu-item-danger-fg: #ff6b61 !important;
+  --wb-modal-scrollbar-thumb: #eaf2f81a !important;
+  --wb-mode-btn-active-bg: #9fc3de !important;
+  --wb-mode-btn-active-fg: #0c151d !important;
+  --wb-mode-btn-hover-bg: #b9d6ea !important;
+  --wb-mode-btn-text: #c7d6e2 !important;
+  --wb-mode-selector-label: #c7d6e2 !important;
+  --wb-mode-switch-bg: #14232f !important;
+  --wb-mode-tag-fg: #0c151d !important;
+  --wb-modify-marker-bg: #9fc3de26 !important;
+  --wb-netdrive-border: #e7d7c5 !important;
+  --wb-netdrive-error-fg: #d93a33 !important;
+  --wb-netdrive-text-disabled: #231b1199 !important;
+  --wb-netdrive-text-primary: #4b351b !important;
+  --wb-netdrive-text-secondary: #a06a2c !important;
+  --wb-onboarding-arrow-active: #9fc3de !important;
+  --wb-onboarding-arrow-default: #b0a596 !important;
+  --wb-onboarding-arrow-fade: #a1988b !important;
+  --wb-onboarding-brand-bg-blue: #12202b !important;
+  --wb-onboarding-brand-bg-green: #14232f !important;
+  --wb-palette-black-10: #eaf2f81a !important;
+  --wb-palette-black-100: #eaf2f8 !important;
+  --wb-palette-black-20: #eaf2f833 !important;
+  --wb-palette-black-30: #eaf2f84d !important;
+  --wb-palette-black-40: #eaf2f866 !important;
+  --wb-palette-black-50: #eaf2f880 !important;
+  --wb-palette-black-60: #eaf2f899 !important;
+  --wb-palette-black-70: #eaf2f8b3 !important;
+  --wb-palette-black-75: #eaf2f8bf !important;
+  --wb-palette-black-90: #eaf2f8e6 !important;
+  --wb-palette-blue-1: #12202b !important;
+  --wb-palette-blue-10: #3c3936 !important;
+  --wb-palette-blue-2: #12202b !important;
+  --wb-palette-blue-3: #c4bdb3 !important;
+  --wb-palette-blue-4: #9f978b !important;
+  --wb-palette-blue-5: #918677 !important;
+  --wb-palette-blue-6: #6e6456 !important;
+  --wb-palette-blue-7: #b9d6ea !important;
+  --wb-palette-blue-8: #897a65 !important;
+  --wb-palette-blue-9: #3b3835 !important;
+  --wb-palette-brand-1: #12202b !important;
+  --wb-palette-brand-10: #c7d6e2 !important;
+  --wb-palette-brand-2: #12202b !important;
+  --wb-palette-brand-3: #12202b !important;
+  --wb-palette-brand-4: #c1b9af !important;
+  --wb-palette-brand-5: #afa699 !important;
+  --wb-palette-brand-7: #a09687 !important;
+  --wb-palette-brand-8: #9fc3de !important;
+  --wb-palette-brand-9: #7fa6c2 !important;
+  --wb-palette-cyan-1: #12202b !important;
+  --wb-palette-cyan-2: #ccc6be !important;
+  --wb-palette-cyan-3: #b4a99a !important;
+  --wb-palette-cyan-4: #9d9181 !important;
+  --wb-palette-cyan-5: #8fb4cf !important;
+  --wb-palette-cyan-6: #b9d6ea !important;
+  --wb-palette-cyan-7: #6e6558 !important;
+  --wb-palette-gray-1: var(--wb-skin-ui-menu-hover) !important;
+  --wb-palette-gray-2: var(--wb-skin-ui-inset) !important;
+  --wb-palette-gray-3: var(--wb-skin-ui-hover) !important;
+  --wb-palette-gray-4: var(--wb-skin-ui-selected) !important;
+  --wb-palette-gray-5: var(--wb-skin-ui-border-soft) !important;
+  --wb-palette-gray-6: var(--wb-skin-ui-border) !important;
+  --wb-palette-green-1: #12202b !important;
+  --wb-palette-green-2: #12202b !important;
+  --wb-palette-green-3: #12202b !important;
+  --wb-palette-green-4: #c4beb5 !important;
+  --wb-palette-green-5: #bab3aa !important;
+  --wb-palette-green-6: #7c7469 !important;
+  --wb-palette-green-7: #9fc3de !important;
+  --wb-palette-green-8: #706658 !important;
+  --wb-palette-green-9: #7fa6c2 !important;
+  --wb-palette-orange-1: #12202b !important;
+  --wb-palette-orange-10: #806600 !important;
+  --wb-palette-orange-2: #fbefc2 !important;
+  --wb-palette-orange-3: #f8e79f !important;
+  --wb-palette-orange-4: #f5df80 !important;
+  --wb-palette-orange-5: #f2d660 !important;
+  --wb-palette-orange-6: #efce40 !important;
+  --wb-palette-orange-7: #ecc520 !important;
+  --wb-palette-orange-8: #f0a868 !important;
+  --wb-palette-orange-9: #b8960f !important;
+  --wb-palette-purple-1: #12202b !important;
+  --wb-palette-purple-10: #b9d6ea !important;
+  --wb-palette-purple-2: #12202b !important;
+  --wb-palette-purple-3: #12202b !important;
+  --wb-palette-purple-4: #274051 !important;
+  --wb-palette-purple-5: #bcb3a7 !important;
+  --wb-palette-purple-6: #8fb4cf !important;
+  --wb-palette-purple-7: #9fc3de !important;
+  --wb-palette-purple-8: #9fc3de !important;
+  --wb-palette-purple-9: #7fa6c2 !important;
+  --wb-palette-red-1: #12202b !important;
+  --wb-palette-red-10: #821218 !important;
+  --wb-palette-red-2: #ffd6d3 !important;
+  --wb-palette-red-3: #ffc0bc !important;
+  --wb-palette-red-4: #ffa9a4 !important;
+  --wb-palette-red-5: #ff8f89 !important;
+  --wb-palette-red-6: #ff847e !important;
+  --wb-palette-red-7: #ff6b64 !important;
+  --wb-palette-red-8: #ff6b61 !important;
+  --wb-palette-red-9: #b42c2a !important;
+  --wb-palette-white-10: #0c151d1a !important;
+  --wb-palette-white-100: #0c151d !important;
+  --wb-palette-white-20: #0c151d33 !important;
+  --wb-palette-white-30: #0c151d4d !important;
+  --wb-palette-white-40: #0c151d66 !important;
+  --wb-palette-white-50: #0c151d80 !important;
+  --wb-palette-white-60: #0c151d99 !important;
+  --wb-palette-white-70: #0c151db3 !important;
+  --wb-palette-white-75: #0c151dbf !important;
+  --wb-palette-white-80: #0c151dcc !important;
+  --wb-palette-white-90: #0c151de6 !important;
+  --wb-question-floating-card-border: #eaf2f814 !important;
+  --wb-question-floating-number-active-bg: #12202b !important;
+  --wb-question-floating-number-bg: #12202b !important;
+  --wb-quick-action-arrow-bg: #14232f !important;
+  --wb-quick-action-item-bg-hover: var(--wb-skin-ui-hover) !important;
+  --wb-quick-action-item-border-hover: #14232f !important;
+  --wb-quick-action-selected-bg: #9fc3de !important;
+  --wb-quick-action-selected-fg: #0c151d !important;
+  --wb-quick-action-sub-item-bg: #14232f !important;
+  --wb-quick-action-sub-item-hover-bg: var(--wb-skin-ui-hover) !important;
+  --wb-quick-actions-fade-bg: transparent !important;
+  --wb-scene-tag-bg: #9fc3de !important;
+  --wb-scene-tag-bg-hover: #b9d6ea !important;
+  --wb-scene-tag-fg: #0c151d !important;
+  --wb-scene-tag-grey-bg: var(--wb-skin-ui-tag) !important;
+  --wb-scene-tag-grey-bg-hover: var(--wb-skin-ui-tag) !important;
+  --wb-scene-tag-grey-fg: #eaf2f8e6 !important;
+  --wb-scrollbar-thumb: #eaf2f833 !important;
+  --wb-scrollbar-thumb-bg: #eaf2f81f !important;
+  --wb-scrollbar-thumb-hover: #eaf2f84d !important;
+  --wb-sidebar-bg: #12202b !important;
+  --wb-status-error: #ff6b61 !important;
+  --wb-status-error-soft: #12202b !important;
+  --wb-status-error-soft-bg: #ff6b611a !important;
+  --wb-status-error-vivid: #d93a33 !important;
+  --wb-status-info: #c7d6e2 !important;
+  --wb-status-info-blue: #b1aba2 !important;
+  --wb-status-info-blue-soft-bg: #9f978b14 !important;
+  --wb-status-neutral: #9fc3de !important;
+  --wb-status-neutral-soft-bg: #9fc3de1f !important;
+  --wb-status-success: #9fc3de !important;
+  --wb-status-success-muted: #6e6558 !important;
+  --wb-status-success-soft-bg: #9fc3de1a !important;
+  --wb-status-success-vivid: #7fa6c2 !important;
+  --wb-status-warning: #f0a868 !important;
+  --wb-status-warning-muted: #f0a868 !important;
+  --wb-status-warning-soft: #12202b !important;
+  --wb-status-warning-soft-bg: #f0a8681a !important;
+  --wb-status-warning-vivid: #b8960f !important;
+  --wb-success: #9fc3de !important;
+  --wb-switcher-bg: #eaf2f80f !important;
+  --wb-switcher-text: #eaf2f8b3 !important;
+  --wb-switcher-text-active: #eaf2f8e0 !important;
+  --wb-switcher-text-hover: #eaf2f8d9 !important;
+  --wb-switcher-thumb-bg: #0e1820 !important;
+  --wb-tab-active-border: #12202b !important;
+  --wb-tab-active-fg: #9fc3de !important;
+  --wb-tag-operational-text: #3c3936 !important;
+  --wb-text-action: #c7d6e2 !important;
+  --wb-text-author: #80766b !important;
+  --wb-text-connector: #12202b !important;
+  --wb-text-danger: #d93a33 !important;
+  --wb-text-disable: #eaf2f84d !important;
+  --wb-text-faded: #eaf2f859 !important;
+  --wb-text-inverse: #0c151d !important;
+  --wb-text-link: #9fc3de !important;
+  --wb-text-link-default: #9fc3de !important;
+  --wb-text-medium: #eaf2f8b3 !important;
+  --wb-text-muted: #eaf2f84d !important;
+  --wb-text-on-inverse: #0c151d !important;
+  --wb-text-on-primary: #0c151d !important;
+  --wb-text-placeholder-soft: #eaf2f84d !important;
+  --wb-text-strong: #eaf2f8e6 !important;
+  --wb-text-weak: #eaf2f880 !important;
+  --wb-text-white: #0c151d !important;
+  --wb-todo-menu-bg-active: var(--wb-skin-ui-selected) !important;
+  --wb-todo-menu-bg-hover: var(--wb-skin-ui-hover) !important;
+  --wb-todo-menu-icon-default: #b6c8d6 !important;
+  --wb-todo-menu-text-heading: #eaf2f84d !important;
+  --wb-todo-menu-text-view-more: #eaf2f880 !important;
+  --wb-voice-input-btn-primary-bg: #9fc3de !important;
+  --wb-voice-input-btn-primary-fg: #0c151d !important;
+  --wb-voice-input-card-border: #274051 !important;
+  --wb-voice-input-confirm: #9fc3de !important;
+  --wb-voice-input-guide-link: #9fc3de !important;
+  --wb-voice-input-pill-bg: #14232f !important;
+  --wb-voice-input-text-secondary: #c7d6e2 !important;
+  --wb-warning: #f0a868 !important;
+  --wb-warning-soft: #12202b !important;
+  --wb-bg-input-slot-gradient: #0e1820 !important;
+  --wb-main-area-background: #0e1820 !important;
+  --wb-main-area-border-color: #12202b !important;
+  --wb-main-area-box-shadow: 0 16px 40px -8px rgba(0,0,0,.55), 0 2px 8px -2px rgba(0,0,0,.35) !important;
+  --cb-dropdown-item-hover-bg-color: var(--wb-skin-ui-menu-hover) !important;
+  --cb-dropdown-item-selected-bg-color: var(--wb-skin-ui-menu-selected) !important;
+  --wb-dropdown-item-bg-hover: var(--wb-skin-ui-menu-hover) !important;
+  --wb-dropdown-item-bg-selected: var(--wb-skin-ui-menu-selected) !important;
+  --cb-list-item-selected-bg: var(--wb-skin-ui-selected) !important;
+  --ic-option-selected-bg: #14232f !important;
+  --wb-control-checkbox-selected-bg: #9fc3de !important;
+  --wb-select-border-color: var(--wb-skin-ui-border) !important;
+  --wb-input-border-color: var(--wb-skin-ui-border) !important;
+  --wb-button-danger-border: #ff6b6177 !important;
+  --cb-question-floating-icon-active-bg: #9fc3de !important;
+  --wb-todo-menu-text-default: rgba(0, 0, 0, 0.9) !important;
+  --wb-modal-panel-bg: #0e1820 !important;
+  --wb-checkbox-color-bg-checked: #9fc3dee6 !important;
+  --wb-checkbox-color-border-checked: #9fc3dee6 !important;
+}
+
+/* ---------- 2. Core palette ---------- */
+:root, body, .cr-theme, .light .cr-theme, .cr-theme[data-cr-theme=light], body.light, body.dark, .light, .dark, .cb-light, .cb-dark, .light .cbChat, .cb-light .cbChat, .cbChat.light, .cbChat.dark, html.cb-dark, html.cb-light, html[data-skin], [data-theme="light"], [data-theme="dark"] {
+  --wb-skin-ui-canvas: #0B131A !important;
+  --wb-skin-ui-secondary: #0C151D !important;
+  --wb-skin-ui-hover: rgba(159, 195, 222, 0.08) !important;
+  --wb-skin-ui-selected: rgba(240, 168, 104, 0.15) !important;
+  --wb-skin-ui-menu-hover: #14232F !important;
+  --wb-skin-ui-menu-selected: #1B2E3F !important;
+  --wb-skin-ui-inset: #0D1820 !important;
+  --wb-skin-ui-tag: #152531 !important;
+  --wb-skin-ui-border: rgba(159, 195, 222, 0.20) !important;
+  --wb-skin-ui-border-soft: rgba(159, 195, 222, 0.10) !important;
+  --wb-skin-ui-card: #101C26 !important;
+  --wb-skin-ui-text: #EAF2F8 !important;
+  --wb-skin-ui-accent: #F0A868 !important;
+  --wb-bg-primary: #0B131A !important;
+  --wb-bg-secondary: #0C151D !important;
+  --wb-bg-tertiary: #101C26 !important;
+  --wb-bg-content: #0B131A !important;
+  --wb-bg-card: #101C26 !important;
+  --wb-bg-card-strong: #12202B !important;
+  --wb-bg-elevated: #162531 !important;
+  --wb-bg-hover: rgba(159, 195, 222, 0.08) !important;
+  --wb-bg-hover-light: rgba(159, 195, 222, 0.08) !important;
+  --wb-bg-item-selected: rgba(240, 168, 104, 0.15) !important;
+  --wb-bg-row-selected: rgba(240, 168, 104, 0.15) !important;
+  --wb-bg-active: rgba(240, 168, 104, 0.18) !important;
+  --wb-bg-input-inset: #0D1820 !important;
+  --wb-bg-inset-strong: #0D1820 !important;
+  --wb-home-bg-primary: #0B131A !important;
+  --wb-home-bg-secondary: #0B131A !important;
+  --wb-home-input-slot-bg: rgba(10, 17, 24, 0.62) !important;
+  --wb-home-composer-card-bg: rgba(10, 17, 24, 0.62) !important;
+  --wb-color-bg-primary-default: #0B131A !important;
+  --wb-color-bg-primary-hover: #12202B !important;
+  --wb-color-bg-primary-active: #162531 !important;
+  --wb-color-bg-primary-hover-strong: #162531 !important;
+  --wb-color-bg-secondary-default: #0C151D !important;
+  --wb-color-bg-secondary-hover-active: #101C26 !important;
+  --wb-color-text-subtle: #A9BCCB !important;
+  --wb-color-text-primary: #EAF2F8 !important;
+  --wb-text-strong: #EAF2F8 !important;
+  --wb-text-medium: #B9CAD8 !important;
+  --wb-text-weak: #8DA2B3 !important;
+  --wb-text-muted: #7F95A8 !important;
+  --wb-text-white: #F4F9FD !important;
+  --wb-color-text-secondary: #B9CAD8 !important;
+  --wb-color-text-secondary-solid: #B9CAD8 !important;
+  --wb-color-text-tertiary: #8DA2B3 !important;
+  --wb-color-text-placeholder: #72889C !important;
+  --wb-color-text-disabled: rgba(234, 242, 248, 0.32) !important;
+  --wb-color-text-solid: #EAF2F8 !important;
+  --cb-text-primary: #EAF2F8 !important;
+  --cb-text-secondary: #B9CAD8 !important;
+  --cb-text-tertiary: #8DA2B3 !important;
+  --cb-text-quaternary: #73899C !important;
+  --vscode-editor-foreground: #EAF2F8 !important;
+  --cr-text-primary: #EAF2F8 !important;
+  --cr-internal-text-primary: #EAF2F8 !important;
+  --cr-text-secondary: #B9CAD8 !important;
+  --cr-internal-text-secondary: #B9CAD8 !important;
+  --cr-text-tertiary: #8DA2B3 !important;
+  --cr-internal-text-tertiary: #8DA2B3 !important;
+  --wb-todo-menu-text-default: #EAF2F8 !important;
+  --wb-todo-menu-text-heading: #9DB2C3 !important;
+  --wb-color-border-primary: #1F3242 !important;
+  --wb-color-border-secondary: #22394A !important;
+  --wb-color-border-tertiary: #1A2B39 !important;
+  --wb-color-border-solid: #2A4254 !important;
+  --wb-color-border-focus: #F0A868 !important;
+  --wb-border-default: rgba(159, 195, 222, 0.16) !important;
+  --wb-border-weak: rgba(159, 195, 222, 0.10) !important;
+  --wb-border-subtle: rgba(159, 195, 222, 0.08) !important;
+  --wb-border-subtle-soft: rgba(159, 195, 222, 0.07) !important;
+  --wb-border-card: rgba(159, 195, 222, 0.14) !important;
+  --wb-border-card-static: transparent !important;
+  --wb-border-control: rgba(159, 195, 222, 0.24) !important;
+  --wb-border-input: rgba(159, 195, 222, 0.18) !important;
+  --wb-border-selected: rgba(240, 168, 104, 0.45) !important;
+  --wb-brand-primary: #9FC3DE !important;
+  --wb-brand-primary-subtle: rgba(159, 195, 222, 0.12) !important;
+  --wb-brand-primary-deep: #6E9DBF !important;
+  --wb-brand-bright: #B9D6EA !important;
+  --wb-brand-soft: rgba(159, 195, 222, 0.28) !important;
+  --wb-brand-accent: #FFE3CB !important;
+  --wb-brand-accent-bg: #2A2019 !important;
+  --wb-brand-icon-bg: #0E2A33 !important;
+  --wb-color-text-brand-default: #9FC3DE !important;
+  --wb-color-text-brand-hover: #B9D6EA !important;
+  --wb-color-text-brand-focus: #D3E8F7 !important;
+  --wb-color-text-brand-active: #7FA6C2 !important;
+  --wb-color-accent-brand: #9FC3DE !important;
+  --wb-color-text-link-default: #9FC3DE !important;
+  --wb-color-text-link-hover: #B9D6EA !important;
+  --wb-text-link: #9FC3DE !important;
+  --wb-text-link-default: #9FC3DE !important;
+  --wb-text-link-brand: #9FC3DE !important;
+  --cb-text-link: #9FC3DE !important;
+  --vscode-textLink-foreground: #9FC3DE !important;
+  --wb-button-primary-bg: #F0A868 !important;
+  --wb-button-primary-bg-hover: #FFBC85 !important;
+  --wb-button-primary-bg-active: #E09252 !important;
+  --wb-button-primary-fg: #1A0F06 !important;
+  --wb-button-primary-foreground: #1A0F06 !important;
+  --cb-button-primary: #F0A868 !important;
+  --cb-button-primary-foreground: #1A0F06 !important;
+  --vscode-button-background: #F0A868 !important;
+  --vscode-button-foreground: #1A0F06 !important;
+  --wb-control-selected-bg: #F0A868 !important;
+  --wb-control-selected-bg-hover: #FFBC85 !important;
+  --wb-control-selected-fg: #1A0F06 !important;
+  --wb-checkbox-color-bg-checked: #F0A868 !important;
+  --wb-checkbox-color-border-checked: #F0A868 !important;
+  --wb-brand-1: #2A2019 !important;
+  --wb-brand-3: #6B4A2E !important;
+  --wb-brand-5: #D08E55 !important;
+  --wb-brand-7: #F0A868 !important;
+  --wb-brand-8: #FFBC85 !important;
+  --wb-brand-9: #FFD3AE !important;
+  --wb-palette-brand-7: #F0A868 !important;
+  --wb-palette-brand-8: #FFBC85 !important;
+  --wb-palette-brand-9: #FFD3AE !important;
+  --wb-palette-brand-5: #D08E55 !important;
+  --wb-palette-brand-blue: #9FC3DE !important;
+  --wb-accent-blue: #9FC3DE !important;
+  --wb-accent-blue-soft: rgba(159, 195, 222, 0.14) !important;
+  --wb-accent-cyan: #A9C9E4 !important;
+  --wb-accent-cyan-soft: rgba(169, 201, 228, 0.12) !important;
+  --wb-accent-purple: #8FB4CF !important;
+  --wb-accent-purple-light: #B9D6EA !important;
+  --wb-accent-purple-soft: rgba(143, 180, 207, 0.14) !important;
+  --wb-accent-pink: #9FC3DE !important;
+  --wb-accent-teal: #9FC3DE !important;
+  --wb-accent-violet: #8FB4CF !important;
+  --wb-accent-violet-soft: rgba(143, 180, 207, 0.12) !important;
+  --wb-accent-orange: #F0A868 !important;
+  --wb-accent-orange-soft: rgba(240, 168, 104, 0.14) !important;
+  --wb-accent-unread: #F0A868 !important;
+  --wb-accent-link-soft: rgba(159, 195, 222, 0.18) !important;
+  --wb-accent-link-soft-hover: rgba(159, 195, 222, 0.26) !important;
+  --wb-bg-focus-soft: rgba(240, 168, 104, 0.16) !important;
+  --wb-bg-action: #F0A868 !important;
+  --wb-text-action: #9FC3DE !important;
+  --wb-border-action: #9FC3DE !important;
+  --wb-warning: #F0A868 !important;
+  --wb-warning-soft: #2A2019 !important;
+  --wb-error: #FF6B61 !important;
+  --wb-error-foreground: #FF8A82 !important;
+  --wb-color-text-error-default: #FF7E75 !important;
+  --wb-success: #7FC79A !important;
+  --wb-info: #9FC3DE !important;
+  --wb-palette-white-10: #ffffff1a !important;
+  --wb-palette-white-20: #ffffff33 !important;
+  --wb-palette-white-30: #ffffff4d !important;
+  --wb-palette-white-40: #ffffff66 !important;
+  --wb-palette-white-50: #ffffff80 !important;
+  --wb-palette-white-60: #ffffff99 !important;
+  --wb-palette-white-70: #ffffffb3 !important;
+  --wb-palette-white-75: #ffffffbf !important;
+  --wb-palette-white-80: #ffffffcc !important;
+  --wb-palette-white-90: #ffffffe6 !important;
+  --wb-palette-white-100: #ffffff !important;
+  --wb-palette-black-10: #0000001a !important;
+  --wb-palette-black-20: #00000033 !important;
+  --wb-palette-black-30: #0000004d !important;
+  --wb-palette-black-40: #00000066 !important;
+  --wb-palette-black-50: #00000080 !important;
+  --wb-palette-black-60: #00000099 !important;
+  --wb-palette-black-70: #000000b3 !important;
+  --wb-palette-black-75: #000000bf !important;
+  --wb-palette-black-90: #000000e6 !important;
+  --wb-palette-black-100: #000000 !important;
+  --wb-text-on-primary: #1A0F06 !important;
+  --wb-text-inverse: #0B131A !important;
+  --wb-text-on-inverse: #0B131A !important;
+  --wb-button-primary-fg-disabled: rgba(26, 15, 6, 0.5) !important;
+  --wb-button-loading-primary-fg: #1A0F06 !important;
+  --wb-control-checkbox-selected-fg: #1A0F06 !important;
+  --wb-check-checkmark: #1A0F06 !important;
+  --wb-quick-action-selected-fg: #1A0F06 !important;
+  --wb-scene-tag-fg: #FFE3CB !important;
+  --wb-mode-btn-active-fg: #1A0F06 !important;
+  --wb-mode-tag-fg: #FFE3CB !important;
+  --wb-voice-input-btn-primary-fg: #1A0F06 !important;
+  --wb-badge-pending-bg: #F0A868 !important;
+  --wb-badge-pending-fg: #1A0F06 !important;
+  --wb-activity-card-action-fg: #F4F9FD !important;
+  --cb-question-floating-card-bg: #0F1B25 !important;
+  --cb-question-floating-header-bg: transparent !important;
+  --cb-question-floating-card-border: rgba(159, 195, 222, 0.20) !important;
+  --cb-question-floating-text-primary: #EAF2F8 !important;
+  --cb-question-floating-text-secondary: #B9CAD8 !important;
+  --cb-question-floating-text-muted: #8DA2B3 !important;
+  --cb-question-floating-text-faint: rgba(141, 162, 179, 0.55) !important;
+  --cb-question-floating-text-strong: #F4F9FD !important;
+  --cb-question-floating-divider: rgba(159, 195, 222, 0.12) !important;
+  --cb-question-floating-scrollbar-thumb: rgba(159, 195, 222, 0.24) !important;
+  --cb-question-floating-hover-bg: rgba(159, 195, 222, 0.10) !important;
+  --cb-question-floating-number-bg: #162531 !important;
+  --cb-question-floating-number-active-bg: #1E3444 !important;
+  --cb-question-floating-skip-bg: rgba(159, 195, 222, 0.14) !important;
+  --cb-question-floating-skip-fg: #EAF2F8 !important;
+  --cb-question-floating-icon-active-bg: #F0A868 !important;
+  --cb-question-floating-icon-active-fg: #1A0F06 !important;
+  --cb-question-floating-icon-active-bg-hover: #FFBC85 !important;
+  --cb-question-floating-icon-active-bg-active: #E09252 !important;
+  --cb-question-floating-checkbox-border: rgba(159, 195, 222, 0.45) !important;
+  --cb-question-floating-checkbox-bg: transparent !important;
+  --cb-question-floating-checkbox-checked-bg: #F0A868 !important;
+  --cb-question-floating-checkbox-check-mark: #1A0F06 !important;
+  --wb-badge-warning-bg: #3A2A17 !important;
+  --wb-bg-overlay-on-dark: #ffffff0d !important;
+  --cb-main-area-background: rgba(9, 15, 22, 0.62) !important;
+  --wb-main-area-background: rgba(9, 15, 22, 0.62) !important;
+  --cb-main-area-border-color: rgba(159, 195, 222, 0.14) !important;
+  --wb-main-area-border-color: rgba(159, 195, 222, 0.14) !important;
+  --cb-main-area-box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35) !important;
+  --wb-main-area-box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35) !important;
+  --cb-sidebar-bg: rgba(8, 13, 18, 0.58) !important;
+  --wb-sidebar-bg: rgba(8, 13, 18, 0.58) !important;
+  --cb-panel-bg-primary: #162531 !important;
+  --cb-dropdown-bg-color: #162531 !important;
+  --wb-modal-panel-bg: #162531 !important;
+  --cb-popover-bg: #162531 !important;
+  --wb-popover-bg: #162531 !important;
+  --cb-user-bubble-bg: #F7BE82 !important;
+  --cb-user-bubble-color: #1A0F06 !important;
+  --cr-user-bubble-bg: #F7BE82 !important;
+  --cr-user-bubble-color: #1A0F06 !important;
+  --cb-markdown-table-border-color: rgba(159, 195, 222, 0.16) !important;
+  --cb-markdown-table-cell-bg: rgba(16, 28, 38, 0.55) !important;
+  --cb-markdown-table-header-bg: #162531 !important;
+  --cb-markdown-code-block-bg: rgba(5, 10, 14, 0.72) !important;
+  --cb-markdown-code-block-border: rgba(159, 195, 222, 0.14) !important;
+  --cb-markdown-code-block-header-bg: rgba(159, 195, 222, 0.06) !important;
+  --cb-markdown-border-color: rgba(159, 195, 222, 0.12) !important;
+  --cr-bg-canvas: #0B131A !important;
+  --cr-bg-input-inset: #0D1820 !important;
+  --cr-send-button-fill: #F0A868 !important;
+  --cr-send-button-fill-stop: #FFBC85 !important;
+  --cr-send-button-fill-disabled: rgba(159, 195, 222, 0.28) !important;
+  --cr-bg-primary-default: #12202B !important;
+  --cr-bg-elevated: #162531 !important;
+  --cr-bg-hover: rgba(159, 195, 222, 0.08) !important;
+  --cr-item-hover-bg: rgba(159, 195, 222, 0.08) !important;
+  --cr-item-selected-bg: rgba(240, 168, 104, 0.15) !important;
+  --vscode-editor-background: #0D1820 !important;
+  --vscode-input-background: #0D1820 !important;
+  --vscode-input-border: rgba(159, 195, 222, 0.16) !important;
+  --vscode-widget-border: rgba(159, 195, 222, 0.14) !important;
+  --vscode-panel-border: rgba(159, 195, 222, 0.12) !important;
+  --cb-vscode-input-background: #0D1820 !important;
+  --cb-content-background: #0B131A !important;
+  --cb-bg-primary: #0B131A !important;
+  --cb-bg-secondary: #0C151D !important;
+  --cb-bg-tertiary: #0B131A !important;
+  --cb-stroke-secondary: rgba(159, 195, 222, 0.12) !important;
+  --cb-input-border-color: rgba(159, 195, 222, 0.18) !important;
+  --cb-popover-border: rgba(159, 195, 222, 0.14) !important;
+  --cb-shadow-popover: 0 24px 60px -12px rgba(0, 0, 0, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.4) !important;
+  --cb-vscode-titleBar-activeForeground: #CFE0EE !important;
+  --cb-vscode-titleBar-inactiveForeground: #8DA2B3 !important;
+  --cb-vscode-titleBar-activeBackground: rgba(8, 13, 18, 0.58) !important;
+  --cb-vscode-titleBar-inactiveBackground: rgba(8, 13, 18, 0.58) !important;
+  --cb-titlebar-control-hover-background: rgba(159, 195, 222, 0.16) !important;
+}
+
+/* ---------- 2b. Conversation-render internal tokens (light -> patronus) ---------- */
+:root, body, .cr-theme, .light .cr-theme, .cr-theme[data-cr-theme=light], .cr-theme[data-cr-theme=dark],
+html[data-skin] .cr-theme, body[data-vscode-theme-name="IDE Light"] .cr-theme {
+  --cr-internal-text-primary: #EAF2F8 !important;
+  --cr-internal-text-secondary: #B9CAD8 !important;
+  --cr-internal-text-tertiary: #8DA2B3 !important;
+  --cr-internal-text-disabled: rgba(234, 242, 248, 0.32) !important;
+  --cr-internal-text-surplus: #7F95A8 !important;
+  --cr-internal-text-link: #9FC3DE !important;
+  --cr-internal-text-link-hover: #B9D6EA !important;
+  --cr-internal-text-success: #7FC79A !important;
+  --cr-internal-text-error: #FF6B61 !important;
+  --cr-internal-text-error-default: #FF7E75 !important;
+  --cr-internal-bg-canvas: #0B131A !important;
+  --cr-internal-bg-primary: #0E1820 !important;
+  --cr-internal-message-list-bottom-mask-bg: #0B131A !important;
+  --cr-internal-bg-primary-default: #12202B !important;
+  --cr-internal-bg-secondary: #0C151D !important;
+  --cr-internal-bg-tertiary: #101C26 !important;
+  --cr-internal-bg-neutral-inset: #0D1820 !important;
+  --cr-internal-bg-brand-inset: rgba(159, 195, 222, 0.14) !important;
+  --cr-internal-bg-elevated: #162531 !important;
+  --cr-internal-bg-code: #0D1820 !important;
+  --cr-internal-bg-code-header: #12202B !important;
+  --cr-internal-bg-hover: rgba(159, 195, 222, 0.08) !important;
+  --cr-internal-bg-emphasis-subtle: rgba(159, 195, 222, 0.14) !important;
+  --cr-internal-bg-contrast: #EAF2F8 !important;
+  --cr-internal-border-default: rgba(159, 195, 222, 0.16) !important;
+  --cr-internal-border-strong: rgba(159, 195, 222, 0.28) !important;
+  --cr-internal-border-primary: rgba(159, 195, 222, 0.20) !important;
+  --cr-internal-border-faint: rgba(159, 195, 222, 0.08) !important;
+  --cr-internal-icon-primary: #C9D8E5 !important;
+  --cr-internal-control-selected-bg: #9FC3DE !important;
+  --cr-internal-control-selected-fg: #0B1620 !important;
+  --cr-internal-icon-disabled: rgba(234, 242, 248, 0.30) !important;
+  --cr-internal-status-success: #7FC79A !important;
+  --cr-internal-status-error: #FF6B61 !important;
+  --cr-internal-status-warning: #F0A868 !important;
+  --cr-internal-status-info: #7FB6D9 !important;
+  --cr-internal-error-color: #FF8A82 !important;
+  --cr-internal-user-bubble-bg: rgba(240, 168, 104, 0.16) !important;
+  --cr-internal-im-outgoing-bubble-bg: rgba(240, 168, 104, 0.16) !important;
+  --cr-internal-scrollbar-thumb: rgba(159, 195, 222, 0.22) !important;
+  --cr-internal-scrollbar-thumb-hover: rgba(159, 195, 222, 0.38) !important;
+  --cr-internal-brand-primary: #F0A868 !important;
+  --cr-internal-im-pill-button-text: #F0A868 !important;
+  --cr-internal-send-button-fill: #F0A868 !important;
+  --cr-internal-send-button-fill-stop: #FFBC85 !important;
+  --cr-internal-send-button-fill-disabled: rgba(159, 195, 222, 0.28) !important;
+  --cr-internal-input-shell-border-from: rgba(159, 195, 222, 0.22) !important;
+  --cr-internal-input-shell-border-to: rgba(159, 195, 222, 0.10) !important;
+  --cr-internal-text-placeholder-from: rgba(159, 195, 222, 0.32) !important;
+  --cr-internal-text-placeholder-to: rgba(159, 195, 222, 0.46) !important;
+  --cr-internal-bg-input-inset: #0D1820 !important;
+  --cr-internal-border-elevated: rgba(159, 195, 222, 0.22) !important;
+  --cr-internal-toggle-off-bg: #22394A !important;
+  --cr-internal-badge-bg: rgba(159, 195, 222, 0.12) !important;
+  --cr-internal-badge-text: #B9CAD8 !important;
+  --cr-internal-popover-bg: #162531 !important;
+  --cr-internal-popover-border: rgba(159, 195, 222, 0.22) !important;
+  --cr-internal-popover-divider: rgba(159, 195, 222, 0.12) !important;
+  --cr-internal-shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.40) !important;
+  --cr-internal-shadow-flyout: 0 8px 28px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.40) !important;
+  --cr-internal-tooltip-bg: #1B2E3F !important;
+  --cr-internal-tooltip-text-color: #EAF2F8 !important;
+  --cr-internal-item-hover-bg: rgba(159, 195, 222, 0.08) !important;
+  --cr-internal-item-self-hover-bg: rgba(159, 195, 222, 0.05) !important;
+  --cr-internal-item-selected-bg: rgba(240, 168, 104, 0.15) !important;
+  --cr-internal-badge-enterprise-fg: #F0A868 !important;
+  --cr-internal-avatar-fallback-bg: #1B2E3F !important;
+  --cr-internal-avatar-fallback-fg: #B9CAD8 !important;
+  --cr-internal-chip-hover-bg: rgba(159, 195, 222, 0.10) !important;
+  --cr-internal-permission-danger: #FF8A82 !important;
+  --cr-internal-accent: #9FC3DE !important;
+  --cr-internal-accent-secondary: #C7B3F0 !important;
+  --cr-internal-focus-border: #F0A868 !important;
+  --cr-internal-symbol-color: #9FC3DE !important;
+  --cr-internal-symbol-background: #12202B !important;
+  --cr-internal-symbol-hover-background: rgba(159, 195, 222, 0.16) !important;
+  --cr-internal-bg-code-inline: rgba(159, 195, 222, 0.12) !important;
+  --cr-internal-tag-bg: rgba(159, 195, 222, 0.12) !important;
+  --cr-internal-tag-selected-bg: rgba(240, 168, 104, 0.20) !important;
+  --cr-internal-tag-selected-text: #FFE3CB !important;
+  --cr-internal-tag-skill-bg: #12202B !important;
+  --cr-internal-tag-skill-bg-hover: #162531 !important;
+  --cr-internal-tag-skill-bg-active: #162531 !important;
+  --cr-internal-tag-message-quote-bg: rgba(159, 195, 222, 0.10) !important;
+  --cr-internal-tag-message-quote-bg-hover: rgba(159, 195, 222, 0.16) !important;
+  --cr-internal-tag-message-quote-bg-active: rgba(159, 195, 222, 0.16) !important;
+  --cr-internal-tag-error-bg: rgba(255, 107, 97, 0.20) !important;
+  --cr-internal-tag-error-fg: #FF8A82 !important;
+  --cr-internal-bg-input-slot-gradient: linear-gradient(180deg, #0D1820 0%, #0B131A 100%) !important;
+  --cr-internal-notification-warning-bg: rgba(240, 168, 104, 0.12) !important;
+  --cr-internal-notification-warning-border: rgba(240, 168, 104, 0.40) !important;
+  --cr-internal-notification-error-bg: rgba(255, 107, 97, 0.12) !important;
+  --cr-internal-notification-error-border: rgba(255, 107, 97, 0.40) !important;
+  --cr-internal-notification-info-bg: rgba(159, 195, 222, 0.12) !important;
+  --cr-internal-notification-info-border: rgba(159, 195, 222, 0.40) !important;
+  --cr-internal-notification-success-bg: rgba(127, 199, 154, 0.12) !important;
+  --cr-internal-notification-success-border: rgba(127, 199, 154, 0.40) !important;
+  --cr-internal-scene-tag-bg: rgba(240, 168, 104, 0.18) !important;
+  --cr-internal-scene-tag-fg: #FFE3CB !important;
+  --cr-internal-scene-tag-bg-hover: rgba(240, 168, 104, 0.26) !important;
+  --cr-internal-scene-tag-bg-active: rgba(240, 168, 104, 0.26) !important;
+  --cr-internal-overlay-scrim: rgba(0, 0, 0, 0.62) !important;
+  --cr-internal-color-on-accent: #0B1620 !important;
+  --cr-internal-danger-bg: #FF6B61 !important;
+  --cr-internal-danger-bg-hover: #FF7F76 !important;
+  --cr-internal-danger-bg-disabled: rgba(255, 107, 97, 0.35) !important;
+  --cr-internal-danger-action-bg: #E0574F !important;
+  --cr-internal-danger-action-bg-hover: #EC6A62 !important;
+  --cr-internal-drop-zone-overlay-bg: rgba(0, 0, 0, 0.62) !important;
+  --cr-internal-drop-zone-panel-bg: #162531 !important;
+  --cr-internal-drop-zone-panel-fg: #EAF2F8 !important;
+  --cr-internal-drop-zone-kbd-bg: #12202B !important;
+  --cr-internal-drop-zone-kbd-border: #22394A !important;
+  --cr-internal-shadow-floating-control: 0 0 24px rgba(0, 0, 0, 0.45) !important;
+  --cr-internal-shadow-panel-light: 0 4px 16px rgba(0, 0, 0, 0.50), 0 1px 4px rgba(0, 0, 0, 0.40) !important;
+  --cr-internal-shadow-dialog: 0 12px 40px rgba(0, 0, 0, 0.65) !important;
+  --cr-internal-shadow-modal: 0 12px 56px rgba(0, 0, 0, 0.65), 0 6px 16px rgba(0, 0, 0, 0.50) !important;
+  --cr-internal-shadow-switch-thumb: 0 1px 2px rgba(0, 0, 0, 0.60) !important;
+  --cr-internal-shadow-input-container: 0 16px 32px -8px rgba(0, 0, 0, 0.45), 0 2px 4px -4px rgba(0, 0, 0, 0.40) !important;
+  --cr-internal-shadow-input-container-focused: 0 16px 32px -8px rgba(0, 0, 0, 0.55), 0 2px 4px -4px rgba(0, 0, 0, 0.50) !important;
+  --cr-internal-bg-active: rgba(159, 195, 222, 0.14) !important;
+  --cr-code-fg: #EAF2F8 !important;
+  --cr-code-comment: #7C8FA3 !important;
+  --cr-code-keyword: #F08D7A !important;
+  --cr-code-entity: #C7A8F0 !important;
+  --cr-code-constant: #9FC3DE !important;
+  --cr-code-string: #A8D49A !important;
+  --cr-code-builtin: #F0A868 !important;
+  --cr-code-tag: #7FC79A !important;
+}
+
+
+/* ---------- 3. Components: wallpaper / glass / warm focus ---------- */
+
+/* base canvas behind everything */
+html, body {
+  background-color: #070C10 !important;
+  color: #EAF2F8 !important;
+}
+
+/* full-window wallpaper carousel — 4 images, 60s each, 2s cross-fade (pure CSS) */
+@property --wb-wall-b {
+  syntax: "<image>";
+  inherits: false;
+  initial-value: url("./assets/custom/wall-1.png");
+}
+@property --wb-wall-a {
+  syntax: "<image>";
+  inherits: false;
+  initial-value: url("./assets/custom/wall-2.png");
+}
+.teams-container,
+.teams-container.is-mac {
+  position: relative !important;
+  z-index: 0 !important;
+  background-color: #0B131A !important;
+  background-image: url("./assets/custom/wall-1.png") !important;
+  background-size: cover !important;
+  background-position: 62% 40% !important;
+  background-repeat: no-repeat !important;
+}
+/* two stacked layers behind the UI: ::before (bottom) holds even frames, ::after (top) fades odd frames in and out.
+   ::before switches 1->3 at 118s and 3->1 at 238s while ::after is still opaque; ::after switches 2->4 at 178s while transparent. */
+.teams-container::before,
+.teams-container::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-size: cover !important;
+  background-position: 62% 40% !important;
+  background-repeat: no-repeat !important;
+}
+.teams-container::before {
+  background-image: var(--wb-wall-b) !important;
+  animation: wb-wall-b-swap 240s linear infinite !important;
+}
+.teams-container::after {
+  opacity: 0;
+  background-image: var(--wb-wall-a) !important;
+  animation: wb-wall-a-swap 240s linear infinite, wb-wall-a-fade 240s linear infinite !important;
+}
+@keyframes wb-wall-b-swap {
+  0%, 49.14% { --wb-wall-b: url("./assets/custom/wall-1.png"); }
+  49.2%, 99.14% { --wb-wall-b: url("./assets/custom/wall-3.png"); }
+  99.2%, 100% { --wb-wall-b: url("./assets/custom/wall-1.png"); }
+}
+@keyframes wb-wall-a-swap {
+  0%, 74.14% { --wb-wall-a: url("./assets/custom/wall-2.png"); }
+  74.2%, 100% { --wb-wall-a: url("./assets/custom/wall-4.png"); }
+}
+@keyframes wb-wall-a-fade {
+  0% { opacity: 0; }
+  24.1667% { opacity: 0; }
+  25% { opacity: 1; }
+  49.1667% { opacity: 1; }
+  50% { opacity: 0; }
+  74.1667% { opacity: 0; }
+  75% { opacity: 1; }
+  99.1667% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.wb-home-route,
+.teams-content-wrapper .teams-main-content .main-content--welcome {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.wb-home-route > video,
+.wb-home-route video {
+  display: none !important;
+}
+
+/* main window wrappers must stay transparent so the wallpaper shows through */
+.teams-container .teams-grid-scroll-content,
+.teams-container .layout-window-frame,
+.teams-container .layout-window-frame__body,
+.teams-container .layout-window-frame__row,
+.teams-container .layout-window-frame__content,
+.teams-container .layout-window-frame__main,
+.teams-container .layout-window-frame__outlet,
+.teams-container .conversation-page-chrome,
+.teams-container .conversation-page-chrome__content,
+.teams-container .conversation-page-chrome__shell,
+.teams-container .conversation-shell {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* conversation pages stay dark glass */
+.teams-main-content .main-content--chat,
+.teams-main-content .main-content--welcome,
+[class*="hasMaxContentWidth"] {
+  background-color: transparent !important;
+}
+.main-content--chat .workbuddy-topbar--mac,
+.teams-main-content .main-content--chat .workbuddy-topbar--mac {
+  background: rgba(8, 14, 20, 0.45) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+.wb-home-route > .workbuddy-topbar,
+.wb-home-route .wb-home-cloud-header {
+  background: rgba(8, 14, 20, 0.38) !important;
+  border-bottom-color: rgba(159, 195, 222, 0.10) !important;
+}
+
+/* sidebar glass */
+.conversation-list,
+.cb-sidebar-nav,
+.conversation-list-topbar,
+.conversation-list-header,
+.conversation-list-content,
+.conversation-list-footer {
+  background: rgba(8, 13, 18, 0.58) !important;
+  --cb-sidebar-bg: rgba(8, 13, 18, 0.58) !important;
+  backdrop-filter: blur(20px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
+}
+.conversation-list {
+  border-right: 1px solid rgba(159, 195, 222, 0.12) !important;
+}
+.claw-sidebar-drawer,
+.claw-sidebar-drawer--pinned {
+  background: rgba(9, 15, 21, 0.86) !important;
+  --cb-sidebar-bg: rgba(9, 15, 21, 0.86) !important;
+  backdrop-filter: blur(22px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(120%) !important;
+  border-right: 1px solid rgba(159, 195, 222, 0.10) !important;
+}
+.conversation-section-label,
+.collapsible-section-header,
+.collapsible-section > [class*="_header_"] {
+  background: transparent !important;
+  color: #7F95A8 !important;
+}
+.conversation-section-label:hover,
+.collapsible-section-header:hover,
+.collapsible-section > [class*="_header_"]:hover {
+  background: rgba(159, 195, 222, 0.06) !important;
+}
+.conversation-list-content .conversation-agent-card:hover,
+.claw-sidebar-drawer .conversation-agent-card:hover {
+  background: rgba(159, 195, 222, 0.08) !important;
+}
+.conversation-list-content .conversation-agent-card[class*="selected"],
+.claw-sidebar-drawer .conversation-agent-card[class*="selected"] {
+  background: rgba(240, 168, 104, 0.15) !important;
+  box-shadow: inset 2px 0 0 #F0A868 !important;
+  color: #FFE3CB !important;
+  border-radius: 8px !important;
+}
+.conversation-list-content .conversation-agent-card[class*="selected"]:hover,
+.claw-sidebar-drawer .conversation-agent-card[class*="selected"]:hover {
+  background: rgba(240, 168, 104, 0.20) !important;
+}
+
+/* home cards & quick actions -> glass chips */
+.wb-home-composer .quick-actions__item {
+  background: rgba(159, 195, 222, 0.10) !important;
+  color: #CFE0EE !important;
+  border: 1px solid rgba(159, 195, 222, 0.14) !important;
+}
+.wb-home-composer .quick-actions__item:hover {
+  background: rgba(159, 195, 222, 0.16) !important;
+}
+.wb-home-composer .quick-actions__item.quick-actions__item--selected {
+  background: #F0A868 !important;
+  color: #1A0F06 !important;
+  border-color: #F0A868 !important;
+}
+:root .wb-home-composer .quick-actions--fade-right::after,
+:root .wb-home-composer .quick-actions--fade-left::before,
+:root .wb-home-composer .quick-actions-sub-wrapper--fade-right::after,
+:root .wb-home-composer .quick-actions-sub-wrapper--fade-left::before,
+:root .quick-actions--fade-right::after,
+:root .quick-actions--fade-left::before {
+  background: transparent !important;
+  background-image: none !important;
+}
+.wb-home-header__title {
+  color: #F2F8FD !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+#root [class*="quick-actions"], #root .wb-skill-rec-bar__chips-wrap {
+  background: transparent !important;
+}
+
+/* composer glass */
+.wb-home-composer__input-slot,
+.wb-home-composer__input-slot [class*="mainArea"] {
+  --cb-main-area-background: rgba(10, 17, 24, 0.62) !important;
+  --wb-main-area-background: rgba(10, 17, 24, 0.62) !important;
+  background: rgba(10, 17, 24, 0.62) !important;
+  backdrop-filter: blur(22px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(120%) !important;
+  border: 1px solid rgba(159, 195, 222, 0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.wb-home-composer__input-slot {
+  --cb-scene-tag-bg: rgba(240, 168, 104, 0.18) !important;
+  --cb-scene-tag-fg: #FFE3CB !important;
+}
+
+/* user message bubble: bright apricot orange with deep-brown text for contrast */
+.cr-self-bubble {
+  color: #1A0F06 !important;
+}
+.cr-self-bubble p,
+.cr-self-bubble span,
+.cr-self-bubble .cr-user-content,
+.cr-self-bubble .cr-user-content * {
+  color: #1A0F06 !important;
+}
+/* attachment chips inside the orange bubble: dark pill + light text (do not inherit the bubble's dark text color) */
+.cr-self-bubble .cr-user-content [data-chip-tooltip],
+.cr-self-bubble .cr-user-content [data-chip-tooltip] span,
+.cr-self-bubble .cr-user-content [data-content-block-type],
+.cr-self-bubble .cr-user-content [data-content-block-type] span {
+  color: #E6F1FA !important;
+}
+/* message edit box: solid panel matching the bubble so text stays crisp over the wallpaper */
+.user-message-editor,
+.cr-user-message-editor {
+  background-color: #F7BE82 !important;
+  color: #1A0F06 !important;
+}
+.user-message-editor [contenteditable],
+.user-message-editor p,
+.user-message-editor span,
+.cr-user-message-editor [contenteditable],
+.cr-user-message-editor p,
+.cr-user-message-editor span {
+  color: #1A0F06 !important;
+}
+.user-message-editor .cr-user-message-editor__hint,
+.user-message-editor .cr-user-message-editor__hint-icon,
+.cr-user-message-editor .cr-user-message-editor__hint,
+.cr-user-message-editor .cr-user-message-editor__hint-icon {
+  color: #4A3420 !important;
+}
+
+/* send buttons: the real composer uses .cr-send-button — let its self-filling circle
+   SVG be colored by tokens (--cr-send-button-fill / -stop / -disabled); do NOT paint
+   a gradient background or override color here, otherwise the round icon turns into
+   an orange square.  (Earlier selectors [class*="send"][class*="button"] matched
+   .cr-send-button and caused the square artifact.) */
+:root .wb-home-composer .wb-button--inverse:hover,
+:root .wb-home-composer .wb-button--login:hover,
+:root .colleague-chat-page .wb-button--inverse:hover,
+:root .colleague-chat-page .wb-button--login:hover,
+:root [class*="chatInput"] .wb-button--inverse:hover,
+:root [class*="chatInput"] .wb-button--login:hover,
+:root [class*="inputArea"] .wb-button--inverse:hover,
+:root [class*="inputArea"] .wb-button--login:hover {
+  background: #FFBC85 !important;
+  background-color: #FFBC85 !important;
+  color: #1A0F06 !important;
+}
+
+/* inline code & markdown blocks */
+:root [class*="cbChat"] code:not([class]),
+:root [class*="cbChat"] p>code,
+:root [class*="cbChat"] li>code,
+:root [class*="cbChat"] td>code,
+:root [class*="message"] code:not([class]),
+:root [class*="message"] p>code,
+:root [class*="message"] li>code {
+  background: rgba(159, 195, 222, 0.12) !important;
+  color: #DCEBF7 !important;
+  border: 1px solid rgba(159, 195, 222, 0.12) !important;
+}
+:root [class*="fileTag"],
+:root [class*="skillTag"] {
+  background: #152531 !important;
+  color: #C7D9E8 !important;
+}
+
+/* popovers / dropdowns / modals */
+:root [class*="notifications-panel"],
+:root .automation-main-page .code-buddy-automation .atm-toolbar,
+:root .automation-main-page .code-buddy-automation .automation-workspace__content,
+:root .expert-center-light .ec-page-layout .ec-main-content {
+  background: #0E1820 !important;
+}
+:root [class*="modelItem"]:hover:not([class*="disabled"]) {
+  background: #152531 !important;
+}
+:root [class*="contentOverlayWrapper"] [class*="topRightSlotStandalone"] img {
+  --wb-custom-img-img: url("./assets/custom/patronus-avatar.jpg") !important;
+  content: var(--wb-custom-img-img) !important;
+}
+
+/* scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(159, 195, 222, 0.22);
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(159, 195, 222, 0.36); background-clip: content-box; }
+
+/* shadow-dom growth slots in the account menu: their default light-theme icons
+   (Buddy加油站 / 去邀约) are painted rgba(0,0,0,.7) and vanish on dark surfaces */
+.wb-slot--menu-signin {
+  --fuel-menu-icon-color: #EAF2F8 !important;
+  --fuel-menu-hover-bg: rgba(159, 195, 222, 0.10) !important;
+  --fuel-menu-arrow-color: #9FC3DE !important;
+}
+.wb-slot--menu-growth-content {
+  --menu-icon-color: #EAF2F8 !important;
+  --menu-arrow-color: #9FC3DE !important;
+}
+
+/* assistant turn: soft dark backing behind header/status/body/footer so all text stays readable over bright wallpapers */
+.cr-agent {
+  background-color: rgba(8, 13, 18, 0.5) !important;
+  border-radius: 18px !important;
+  padding: 12px 16px !important;
+  margin: -12px -16px !important;
+}
+
+/* hide conversation hydration skeleton bars: they show through the transparent
+   bright wallpaper as glaring strips while switching sessions */
+.cr-message-list__hydration-skeleton .react-loading-skeleton {
+  display: none !important;
+}
+
+/* titlebar / window controls: keep the Linux menubar text and minimize/maximize/close
+   glyphs legible on the dark titlebar (light theme defaults #333/#666 vanish here) */
+#workbuddy-menubar-container,
+.workbuddy-window-controls,
+.workbuddy-window-control-button {
+  color: #CFE0EE !important;
+}
+.workbuddy-window-controls.inactive,
+#workbuddy-menubar-container.inactive {
+  color: #8DA2B3 !important;
+}
+.workbuddy-window-control-button:hover {
+  background: rgba(159, 195, 222, 0.16) !important;
+}
+.workbuddy-window-control-button.close:hover {
+  background: #FF6B61 !important;
+  color: #FFFFFF !important;
+}
+
+/* selection */
+::selection { background: rgba(240, 168, 104, 0.35); color: #FFF4E8; }
+
+/* author credit badge in the bottom-right of the wallpaper (never baked into PNG).
+   Each homepage occupies its own line, plus skin version v0.1.1. Skins are CSS-only,
+   so html::after is the static fallback (one line per site, quiet text reminder,
+   no pointer events); when tools/apply_credit.py injects the real clickable DOM
+   #wb-foyege-credit, :has() hides the fallback so every line becomes a one-click
+   link and the "Check for updates" button becomes available. */
+html::after {
+  content: "FOYEGE · 作者主页\A B站 space.bilibili.com/1383971575\A YouTube @Fo_yege1664\A X x.com/Foyege24\A v0.1.1";
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 68px !important;
+  z-index: 0 !important;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(8, 13, 18, 0.34);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+  color: rgba(245, 239, 230, 0.90);
+  font: 400 11px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  text-align: right;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  white-space: pre;
+  opacity: 0.62;
+  pointer-events: none !important;
+}
+html:has(#wb-foyege-credit)::after { content: none !important; }
+
+/* clickable DOM credit (injected by tools/inject_credit.py): one line per site,
+   every line is an <a> that jumps straight to FOYEGE's official homepage. */
+#wb-foyege-credit {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 68px !important;
+  z-index: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(8, 13, 18, 0.34);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+  color: rgba(245, 239, 230, 0.90);
+  font: 400 11px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  opacity: 0.62;
+  transition: opacity 180ms ease, background 180ms ease;
+  user-select: none;
+}
+#wb-foyege-credit .wb-credit-title {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  opacity: 0.72;
+  margin-bottom: 2px;
+}
+#wb-foyege-credit a.wb-credit-row {
+  display: flex !important;
+  align-items: baseline;
+  gap: 8px;
+  padding: 1px 0;
+  color: inherit !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent;
+}
+#wb-foyege-credit .wb-credit-site { min-width: 46px; text-align: right; font-weight: 600; }
+#wb-foyege-credit .wb-credit-url { font-size: 10px; opacity: 0.72; }
+#wb-foyege-credit .wb-credit-foot {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(245, 239, 230, 0.14);
+  font-size: 9px;
+}
+#wb-foyege-credit .wb-credit-ver { letter-spacing: 0.06em; opacity: 0.7; }
+#wb-foyege-credit .wb-credit-check {
+  appearance: none;
+  border: 1px solid rgba(247, 190, 130, 0.4);
+  border-radius: 999px;
+  background: rgba(247, 190, 130, 0.08);
+  color: #FFD3A3;
+  font: 400 9px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+#wb-foyege-credit .wb-credit-check:hover,
+#wb-foyege-credit .wb-credit-check:focus-visible {
+  background: rgba(247, 190, 130, 0.22);
+  border-color: #FFD3A3;
+}
+#wb-foyege-credit .wb-credit-check:disabled { opacity: 0.6; cursor: default; }
+#wb-foyege-credit .wb-credit-status {
+  max-width: 220px;
+  margin-top: 4px;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #FFD3A3;
+  text-align: right;
+  white-space: normal;
+}
+#wb-foyege-credit .wb-credit-status a {
+  color: #FFD3A3 !important;
+  text-decoration: underline;
+  border-bottom: none !important;
+}
+#wb-foyege-credit:hover,
+#wb-foyege-credit:focus-within { opacity: 1; background: rgba(8, 13, 18, 0.64); }
+#wb-foyege-credit a.wb-credit-row:hover,
+#wb-foyege-credit a.wb-credit-row:focus-visible {
+  color: #FFD3A3 !important;
+  border-bottom-color: rgba(247, 190, 130, 0.55);
+}
+@media (prefers-reduced-motion: reduce) { #wb-foyege-credit { transition: none !important; } }

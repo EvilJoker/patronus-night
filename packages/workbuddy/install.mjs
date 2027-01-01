@@ -4,10 +4,14 @@
  *
  * 跨平台：Windows / macOS / Linux；需要 Node.js 22+（内置 fetch / WebSocket），零第三方依赖。
  *
+ * 发布：npm 包 `patronus-night`（`npx patronus-night` 即下载并运行本脚本）。
+ *
  * 用法：
- *   node packages/workbuddy/install.mjs            安装（或更新）并立即生效
- *   node packages/workbuddy/install.mjs --no-apply 只写入主题槽位，下次启动生效
- *   node packages/workbuddy/install.mjs --restore  还原官方「庄周捕蝶」主题
+ *   npx patronus-night            安装（或更新）并立即生效
+ *   npx patronus-night --no-apply 只写入主题槽位，下次启动生效
+ *   npx patronus-night --restore  还原官方「庄周捕蝶」主题
+ *   npx patronus-night --version  显示版本
+ *   npx patronus-night --help     显示帮助
  *
  * 流程：
  *   1. 找到 WorkBuddy 已下载的官方主题槽位 ~/.workbuddy/appearance-resources/theme-tpnzvm-*
@@ -40,10 +44,10 @@ const CDP_PORTS = [ENV_DEBUG_PORT, 9222, 9333, 9230].filter((p) => Number.isInte
 const CREDIT = {
   VERSION: '0.1.1',
   CREDIT_TITLE: 'FOYEGE · 作者主页',
-  PKG: 'dsh-theme-malfoy',
-  REGISTRY_LATEST: 'https://registry.npmjs.org/dsh-theme-malfoy/latest',
-  PKG_URL: 'https://www.npmjs.com/package/dsh-theme-malfoy',
-  RELEASES_URL: 'https://github.com/EvilJoker/foyege-malfoy-theme/releases',
+  PKG: 'patronus-night',
+  REGISTRY_LATEST: 'https://registry.npmjs.org/patronus-night/latest',
+  PKG_URL: 'https://www.npmjs.com/package/patronus-night',
+  RELEASES_URL: 'https://github.com/EvilJoker/patronus-night/releases',
   SOCIALS: [
     ['B站', 'space.bilibili.com/1383971575', 'https://space.bilibili.com/1383971575', 'FOYEGE · 哔哩哔哩'],
     ['YouTube', '@Fo_yege1664', 'https://www.youtube.com/@Fo_yege1664', 'FOYEGE · YouTube'],
@@ -62,6 +66,21 @@ const CREDIT = {
 const args = process.argv.slice(2);
 const RESTORE = args.includes('--restore');
 const NO_APPLY = args.includes('--no-apply');
+const HELP = args.includes('--help') || args.includes('-h');
+const SHOW_VERSION = args.includes('--version') || args.includes('-v');
+
+const USAGE = `守护神·夜幕（patronus-night）· WorkBuddy 桌面皮肤
+
+用法：
+  npx patronus-night             安装（或更新）并立即生效
+  npx patronus-night --no-apply  只写入主题槽位，下次启动生效
+  npx patronus-night --restore   还原官方「庄周捕蝶」主题
+  npx patronus-night --version   显示版本
+  npx patronus-night --help      显示本帮助
+
+环境变量：
+  WORKBUDDY_CONFIG_DIR             自定义 WorkBuddy 配置目录（默认 ~/.workbuddy）
+  WORKBUDDY_REMOTE_DEBUGGING_PORT  WorkBuddy 远程调试端口（默认依次探测 9222 / 9333 / 9230）`;
 
 const say = (msg) => console.log('  ' + msg);
 const step = (msg) => console.log('· ' + msg);
@@ -348,6 +367,14 @@ async function restoreLive(slot) {
 
 // ── 主流程 ────────────────────────────────────────────────────────────
 async function main() {
+  if (HELP) {
+    console.log(USAGE);
+    return;
+  }
+  if (SHOW_VERSION) {
+    console.log(CREDIT.VERSION);
+    return;
+  }
   if (typeof fetch === 'undefined' || typeof WebSocket === 'undefined') {
     die(`需要 Node.js 22 或更新版本（当前 ${process.version}）。`);
   }

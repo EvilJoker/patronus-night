@@ -1,6 +1,8 @@
 # 守护神·夜幕 · WorkBuddy 皮肤
 
-![守护神·夜幕预览](preview/cover.png)
+[![npm](https://img.shields.io/badge/npm-patronus--night-F7BE82)](https://www.npmjs.com/package/patronus-night)
+
+![守护神·夜幕预览](https://raw.githubusercontent.com/EvilJoker/patronus-night/main/preview/cover.png)
 
 给 WorkBuddy 桌面端的一套夜幕色皮肤：四张 4K 壁纸轮播，月光银蓝配一点灯笼暖金。
 
@@ -19,19 +21,21 @@
 2. 在终端执行：
 
    ```sh
-   git clone https://github.com/EvilJoker/patronus-night.git
-   cd patronus-night
-   node packages/workbuddy/install.mjs
+   npx patronus-night
    ```
 
+   第一次运行会从 npm 下载并自动安装，不需要先克隆仓库。
+
 3. 完成。皮肤立即生效，重启 WorkBuddy 后也会保留。
+
+也可以先 `npm i -g patronus-night`，之后直接运行 `patronus-night`。
 
 > **为什么要点「庄周捕蝶」？** WorkBuddy 的外观列表只认官方主题，没有自定义皮肤导入入口。本皮肤借用了官方免费主题「庄周捕蝶」的本地槽位，所以外观列表里的名字和封面仍显示「庄周捕蝶」，实际看到的是「守护神·夜幕」。
 
 ### 还原官方外观
 
 ```sh
-node packages/workbuddy/install.mjs --restore
+npx patronus-night --restore
 ```
 
 保持 WorkBuddy 打开时运行，界面会立刻切回官方主题；重启后也一样。

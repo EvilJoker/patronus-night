@@ -1,0 +1,49 @@
+{
+  "name": "patronus-night",
+  "version": "0.1.1",
+  "description": "守护神·夜幕 — WorkBuddy 桌面皮肤：四张 4K 壁纸轮播、夜幕配色与作者角标，一条 npx 命令安装",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "patronus-night": "packages/workbuddy/install.mjs"
+  },
+  "files": [
+    "packages/workbuddy/install.mjs",
+    "packages/workbuddy/skin.v2.css",
+    "packages/workbuddy/assets/custom/"
+  ],
+  "scripts": {
+    "check": "node --check packages/workbuddy/install.mjs && node tools/verify.mjs",
+    "release:patch": "bash tools/release.sh patch",
+    "release:minor": "bash tools/release.sh minor",
+    "release:major": "bash tools/release.sh major",
+    "preversion": "npm run check",
+    "version": "node tools/sync-version.mjs && git add theme.json tools/design_generated.py packages/workbuddy/install.mjs packages/workbuddy/skin.v2.css tools/gen_skin.py"
+  },
+  "keywords": [
+    "workbuddy",
+    "workbuddy-skin",
+    "skin",
+    "theme",
+    "wallpaper",
+    "patronus",
+    "malfoy",
+    "foyege"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EvilJoker/patronus-night.git"
+  },
+  "homepage": "https://github.com/EvilJoker/patronus-night#readme",
+  "bugs": {
+    "url": "https://github.com/EvilJoker/patronus-night/issues"
+  },
+  "author": "FOYEGE (Ashton Sun)",
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

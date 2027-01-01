@@ -3,7 +3,7 @@
 """由父库 foyege-malfoy-theme/tools/build.py 自动生成 —— 请勿手改。
 
 唯一真源：父库 design/brand.json、design/palette.json、assets/wall-*.png。
-本文件随 WorkBuddy 皮肤仓库一并分发，运行时零外部依赖（不读 /media/vdc）。
+本文件随 WorkBuddy 皮肤仓库一并分发，运行时零外部依赖（不读共享存储）。
 改资产时：在父库改 design/*.json → 跑 python3 tools/build.py --sync。
 """
 VERSION = "0.1.1"

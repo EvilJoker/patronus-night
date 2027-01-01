@@ -1,0 +1,108 @@
+name: Release
+
+# 打上 v* tag 即自动完成整套发布动作：
+#   校验 tag 与版本一致 → 离线自检 → 发布 npm（patronus-night）→ 校验 npm 可见 → 打包 .tgz → 创建 GitHub Release
+#
+# npm 鉴权（二选一，OIDC 优先）：
+#   1) 推荐：npmjs 包设置里配置 Trusted Publisher（GitHub Actions，本文件），免 token、免 2FA、带 provenance
+#   2) 兜底：仓库 Secret NPM_TOKEN（bypass-2FA granular token），未配 Trusted Publisher 时也能自动发布
+#
+# 日常发版：npm run release:patch（或手动 npm version patch && git push --follow-tags）
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write   # 创建 GitHub Release
+  id-token: write   # npm Trusted Publishing (OIDC)
+
+jobs:
+  release:
+    name: Publish to npm and GitHub Release
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org/'
+
+      - name: Ensure npm CLI supports trusted publishing & staged publishing
+        run: npm i -g npm@latest && npm --version
+
+      - name: Check tag matches package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          node -e '
+            const pkg = require("./package.json");
+            const tag = process.env.TAG;
+            if (tag !== "v" + pkg.version) {
+              console.error(`Tag ${tag} does not match package.json version ${pkg.version}`);
+              process.exit(1);
+            }
+            console.log(`Releasing ${pkg.name}@${pkg.version} from ${tag}`);
+          '
+
+      - name: Verify package metadata and assets
+        run: npm run check
+
+      # 幂等：该版本已在 npm 上则跳过 publish（例如首版手工发布后打 tag），仍继续打包并创建 GitHub Release
+      - name: Check if version already exists on npm
+        id: npm_check
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "${NAME}@${VERSION}" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "${NAME}@${VERSION} already published; skipping npm publish."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to npm (OIDC trusted publishing)
+        if: steps.npm_check.outputs.exists != 'true' && env.NPM_TOKEN == ''
+        run: npm publish --provenance --access public --registry=https://registry.npmjs.org/
+
+      - name: Publish to npm (NPM_TOKEN fallback)
+        if: steps.npm_check.outputs.exists != 'true' && env.NPM_TOKEN != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ env.NPM_TOKEN }}
+        run: npm publish --provenance --access public --registry=https://registry.npmjs.org/
+
+      # npm 新版本可能先进入 staged 区；轮询 registry 确认真正可见
+      - name: Confirm version is live on npm
+        if: steps.npm_check.outputs.exists != 'true'
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          for i in $(seq 1 30); do
+            LIVE=$(npm view "${NAME}@${VERSION}" version --registry=https://registry.npmjs.org/ 2>/dev/null || true)
+            if [ "$LIVE" = "$VERSION" ]; then
+              echo "Confirmed ${NAME}@${VERSION} is live on npm."
+              exit 0
+            fi
+            echo "Waiting for registry propagation ($i/30)..."
+            sleep 10
+          done
+          echo "::error::${NAME}@${VERSION} not visible on npm after publish (may be staged, needs approval)." >&2
+          exit 1
+
+      - name: Pack tarball for release asset
+        run: npm pack --pack-destination /tmp
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" /tmp/patronus-night-*.tgz \
+            --title "$TAG" \
+            --generate-notes

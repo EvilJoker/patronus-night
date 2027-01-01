@@ -1,5 +1,7 @@
 # WorkBuddy 皮肤包 · 守护神·夜幕
 
+通过 npm 包 [`patronus-night`](https://www.npmjs.com/package/patronus-night) 分发：安装只需在终端运行 `npx patronus-night`。
+
 安装方法、效果预览与常见问题见仓库根目录的 [README](../../README.md)。
 
 这里放的是 WorkBuddy 桌面端皮肤本体：
@@ -9,7 +11,7 @@
 | `skin.v2.css` | 皮肤样式（相对资源路径）：全量 `--wb-* / --cb-* / --cr-* / --vscode-*` token 暗色重映射 + 首页壁纸 + 侧栏毛玻璃 + 输入区玻璃 + 暖金聚焦态 + 作者角标 |
 | `assets/custom/wall-1.png` ~ `wall-4.png` | 轮播壁纸（3840×2158，1 守护、2 马尔芙特写、3 跳舞、4 奔跑） |
 | `assets/custom/patronus-avatar.jpg` | 守护神头像（助手形象槽位） |
-| `install.mjs` | 跨平台安装器（推荐）：写入槽位 + 热应用 + 启动缓存 + 可点击角标，支持 `--restore` |
+| `install.mjs` | 跨平台安装器（npm 包 `patronus-night` 的 CLI）：写入槽位 + 热应用 + 启动缓存 + 可点击角标，支持 `--restore` |
 | `install.sh` / `uninstall.sh` | 早期 Linux 槽位写入 / 清理脚本（仅写文件，不含热应用） |
 | `dist/patronus-night-workbuddy.zip` | 可移植包（相对路径版，留档） |
 

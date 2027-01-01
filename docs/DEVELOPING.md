@@ -8,7 +8,9 @@
 patronus-night/
 ├── README.md
 ├── LICENSE
+├── package.json                # npm 包定义（`patronus-night`，bin 指向 install.mjs）
 ├── theme.json                  # 主题元信息（版本、配色、平台注册）
+├── .github/workflows/          # CI（自检 + npm pack 预检）与 Release（tag v* 发 npm + GitHub Release）
 ├── preview/
 │   ├── cover.png               # README 封面（干净的隔离实例截图）
 │   ├── index.html              # 三方案可交互 demo（方案 A = 当前皮肤）
@@ -16,7 +18,7 @@ patronus-night/
 │   ├── patronus.jpg            # 守护神头像裁图
 │   └── wallpapers/wall-1..4.png  # 轮播用 4 张无水印壁纸（3840×2158）
 ├── packages/workbuddy/         # WorkBuddy 皮肤包
-│   ├── install.mjs             # 跨平台安装器（推荐；Node.js 22+，零依赖）
+│   ├── install.mjs             # 跨平台安装器（npm 包 CLI 入口；Node.js 22+，零依赖）
 │   ├── install.sh / uninstall.sh  # 早期 Linux 版槽位写入 / 清理脚本（Bash + Python 3）
 │   ├── skin.v2.css             # 皮肤样式（相对资源路径）
 │   ├── assets/custom/          # 壁纸与头像
@@ -26,6 +28,9 @@ patronus-night/
     ├── gen_skin.py             # 由官方底稿 CSS 生成 skin.v2.css
     ├── apply_credit.py         # Linux：CDP 热替换 + 注入可点击角标
     ├── wb_skin_guard.py        # Linux：重启后自动恢复（配合 systemd 用户服务）
+    ├── verify.mjs              # 发布前自检（npm run check）
+    ├── sync-version.mjs        # npm version 钩子：同步各处版本号
+    ├── release.sh              # 一键发版（npm version + push tag）
     └── design_generated.py     # 父库资产真源自动生成的常量，勿手改
 ```
 
@@ -43,6 +48,15 @@ patronus-night/
   会把壁纸同步到 `preview/wallpapers/` 与 `packages/workbuddy/assets/custom/`、重新生成 `tools/design_generated.py`；随后重跑本仓库的 `tools/gen_skin.py` 更新 `skin.v2.css`。
 - 本仓库脚本运行时只读自带的 `design_generated.py`，不依赖父库路径。
 - 例外：`packages/workbuddy/install.mjs` 顶部的 `CREDIT` 常量是 Node 侧单独维护的一份作者角标数据，改动 `design/brand.json` 的版本 / 社交链接 / GitHub 入口时需要手动同步（父库 `tools/build.py --check` 不校验这一处）。
+
+## npm 分发与发版
+
+- 包名 `patronus-night`：用户安装 / 还原都走 npm——`npx patronus-night`、`npx patronus-night --restore`（也支持 `npm i -g patronus-night` 后直接运行 `patronus-night`）。
+- `package.json` 的 `files` 白名单只打包运行所需文件：`packages/workbuddy/install.mjs`、`packages/workbuddy/skin.v2.css`、`packages/workbuddy/assets/custom/`（4 张壁纸 + 头像）；`preview/`、`dist/`、`tools/`、`docs/` 不进 npm 包。`bin["patronus-night"]` 直接指向 `install.mjs`，要求 Node.js 22+。
+- 自检：`npm run check`（`node --check install.mjs` + `tools/verify.mjs`）校验版本号一致（`package.json` / `theme.json` / `design_generated.py` / `install.mjs`）、npm 包清单、CSS 资源引用与角标链接。
+- 发版：`npm run release:patch|minor|major`（`tools/release.sh`）→ `npm version` 触发 `tools/sync-version.mjs` 把新版本号同步到 `theme.json`、`design_generated.py`、`install.mjs`、`skin.v2.css`、`gen_skin.py` → 打 `vX.Y.Z` tag 并推送 → GitHub Actions `release.yml` 校验 tag/版本、运行自检、发布 npm（优先 OIDC Trusted Publishing，否则仓库 Secret `NPM_TOKEN`）、确认 npm 可见、打包 `.tgz` 并创建 GitHub Release。
+- 版本号需与父库 `design/brand.json` 的 `version` 保持一致（否则父库 `build.py --check` 会报 `design_generated.py` 漂移）。
+- 新包首次发布时 npm 上还没有包设置页，无法先配 Trusted Publisher：首版需先用 npm token（仓库 Secret `NPM_TOKEN` 或本机 `npm publish`）发布，随后到 npm 包设置里绑定 Trusted Publisher（GitHub 仓库 `EvilJoker/patronus-night`、workflow `release.yml`）。
 
 ## 工作原理（WorkBuddy 主题机制）
 
@@ -76,7 +90,7 @@ patronus-night/
 ### 作者角标的两层形态
 
 - **静态兜底**（纯 CSS，`html::after` 伪元素）：低透明度文本，含标题、各站点地址、GitHub、♥ 喜欢就点个 Star、版本号；不可点击。文案由父库 `build.py` 的 `wb_credit_lines()` 生成到 `CREDIT_CSS_CONTENT`。
-- **可点击版**：`install.mjs`（或 Linux 的 `tools/apply_credit.py`）注入 DOM `#wb-foyege-credit`，每行是一个 `<a>`，心心胶囊 `.wb-credit-star` 与 GitHub 行指向同一仓库链接，带 `@keyframes wb-credit-heartbeat` 心跳（`prefers-reduced-motion` 时静止）；「检查更新」点击时请求 npm registry 对比 `dsh-theme-malfoy` 最新版本。CSS 中 `html:has(#wb-foyege-credit)::after { content: none !important }` 自动隐藏静态兜底，避免重复。
+- **可点击版**：`install.mjs`（或 Linux 的 `tools/apply_credit.py`）注入 DOM `#wb-foyege-credit`，每行是一个 `<a>`，心心胶囊 `.wb-credit-star` 与 GitHub 行指向同一仓库链接，带 `@keyframes wb-credit-heartbeat` 心跳（`prefers-reduced-motion` 时静止）；「检查更新」点击时请求 npm registry 对比 npm 包 `patronus-night` 的最新版本。CSS 中 `html:has(#wb-foyege-credit)::after { content: none !important }` 自动隐藏静态兜底，避免重复。
 
 ## 重新生成皮肤
 

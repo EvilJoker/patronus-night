@@ -1,5 +1,7 @@
 # 守护神·夜幕 · WorkBuddy 皮肤
 
+![守护神·夜幕预览](preview/cover.png)
+
 给 WorkBuddy 桌面端的一套夜幕色皮肤：四张 4K 壁纸轮播，月光银蓝配一点灯笼暖金。
 
 ## 特性

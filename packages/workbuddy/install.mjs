@@ -23,14 +23,17 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HOME = os.homedir();
-const RES_DIR = path.join(HOME, '.workbuddy', 'appearance-resources');
-const BACKUP_ROOT = path.join(HOME, '.workbuddy', 'appearance-resources-backup');
+// 默认安装到 ~/.workbuddy；设置 WORKBUDDY_CONFIG_DIR 可指向隔离的演示/测试配置目录。
+const CONFIG_ROOT = process.env.WORKBUDDY_CONFIG_DIR?.trim() || path.join(HOME, '.workbuddy');
+const RES_DIR = path.join(CONFIG_ROOT, 'appearance-resources');
+const BACKUP_ROOT = path.join(CONFIG_ROOT, 'appearance-resources-backup');
 const SLOT_PREFIX = 'theme-tpnzvm-'; // 官方免费主题「庄周捕蝶」
 const MARKER = '.patronus-night';
 const LAST_APPLIED_KEY = 'workbuddy.appearance.lastApplied.css';
 const BADGE_ID = 'wb-foyege-credit';
 const ASSETS = ['wall-1.png', 'wall-2.png', 'wall-3.png', 'wall-4.png', 'patronus-avatar.jpg'];
-const CDP_PORTS = [9222, 9333, 9230];
+const ENV_DEBUG_PORT = Number(process.env.WORKBUDDY_REMOTE_DEBUGGING_PORT || 0);
+const CDP_PORTS = [ENV_DEBUG_PORT, 9222, 9333, 9230].filter((p) => Number.isInteger(p) && p > 0);
 
 // 作者角标数据。真源在父库 foyege-malfoy-theme 的 design/brand.json
 // （tools/build.py 会同步到 tools/design_generated.py；改版本或链接时两处一起改）。

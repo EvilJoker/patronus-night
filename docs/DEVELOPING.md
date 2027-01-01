@@ -10,6 +10,7 @@ patronus-night/
 ├── LICENSE
 ├── theme.json                  # 主题元信息（版本、配色、平台注册）
 ├── preview/
+│   ├── cover.png               # README 封面（干净的隔离实例截图）
 │   ├── index.html              # 三方案可交互 demo（方案 A = 当前皮肤）
 │   ├── wallpaper.png           # 封面壁纸（= wall-1）
 │   ├── patronus.jpg            # 守护神头像裁图

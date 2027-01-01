@@ -13,6 +13,16 @@ REGISTRY_LATEST = "https://registry.npmjs.org/dsh-theme-malfoy/latest"
 PKG_URL = "https://www.npmjs.com/package/dsh-theme-malfoy"
 RELEASES_URL = "https://github.com/EvilJoker/foyege-malfoy-theme/releases"
 
+# WorkBuddy 适配包的 GitHub 仓库入口 + 点 Star 引导（心形按钮与 GitHub 行同 href）
+GITHUB = {
+    "label": "GitHub",
+    "url": "github.com/EvilJoker/patronus-night",
+    "href": "https://github.com/EvilJoker/patronus-night",
+    "title": "EvilJoker/patronus-night · GitHub",
+    "starText": "喜欢就点个 Star",
+    "starTitle": "打开 GitHub 为「守护神·夜幕」点一个 Star"
+}
+
 SOCIALS = [
     ("B站", "space.bilibili.com/1383971575", "https://space.bilibili.com/1383971575", "FOYEGE · 哔哩哔哩"),
     ("YouTube", "@Fo_yege1664", "https://www.youtube.com/@Fo_yege1664", "FOYEGE · YouTube"),
@@ -20,7 +30,7 @@ SOCIALS = [
 ]
 
 # html::after 静态兜底角标文案（每站点一行 + 版本号）
-CREDIT_CSS_CONTENT = "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A v0.1.1"
+CREDIT_CSS_CONTENT = "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ 喜欢就点个 Star\\A v0.1.1"
 
 # 调色板（供皮肤生成脚本引用，避免与父库漂移）
 PALETTE = {

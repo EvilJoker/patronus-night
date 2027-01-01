@@ -954,13 +954,15 @@ html, body {
 ::selection { background: rgba(240, 168, 104, 0.35); color: #FFF4E8; }
 
 /* author credit badge in the bottom-right of the wallpaper (never baked into PNG).
-   Each homepage occupies its own line, plus skin version v0.1.1. Skins are CSS-only,
+   Each homepage occupies its own line, followed by the GitHub row and a heart pill
+   that asks for a GitHub Star, plus skin version v0.1.1. Skins are CSS-only,
    so html::after is the static fallback (one line per site, quiet text reminder,
    no pointer events); when tools/apply_credit.py injects the real clickable DOM
    #wb-foyege-credit, :has() hides the fallback so every line becomes a one-click
-   link and the "Check for updates" button becomes available. */
+   link, the heart pill jumps to the repo, and the "Check for updates" button
+   becomes available. */
 html::after {
-  content: "FOYEGE · 作者主页\A B站 space.bilibili.com/1383971575\A YouTube @Fo_yege1664\A X x.com/Foyege24\A v0.1.1";
+  content: "FOYEGE · 作者主页\A B站 space.bilibili.com/1383971575\A YouTube @Fo_yege1664\A X x.com/Foyege24\A GitHub github.com/EvilJoker/patronus-night\A ♥ 喜欢就点个 Star\A v0.1.1";
   position: fixed !important;
   right: 24px !important;
   bottom: 68px !important;
@@ -1020,6 +1022,47 @@ html:has(#wb-foyege-credit)::after { content: none !important; }
 }
 #wb-foyege-credit .wb-credit-site { min-width: 46px; text-align: right; font-weight: 600; }
 #wb-foyege-credit .wb-credit-url { font-size: 10px; opacity: 0.72; }
+/* "love it -> star it" pill: a warm heart that jumps to the GitHub repo. The
+   only goal of this CTA is a GitHub Star from people who actually like the skin. */
+#wb-foyege-credit a.wb-credit-star {
+  display: inline-flex !important;
+  align-items: center;
+  align-self: flex-end;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 2px 9px 2px 8px;
+  border: 1px solid rgba(255, 150, 162, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 140, 156, 0.10);
+  color: #FFD9DC !important;
+  font-size: 9.5px;
+  line-height: 1.5;
+  text-decoration: none !important;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+#wb-foyege-credit .wb-credit-heart {
+  display: inline-block;
+  color: #FF8FA0;
+  font-size: 11px;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(255, 143, 160, 0.45);
+  transform-origin: center;
+  animation: wb-credit-heartbeat 2.6s ease-in-out infinite;
+}
+@keyframes wb-credit-heartbeat {
+  0%, 62%, 100% { transform: scale(1); }
+  70% { transform: scale(1.22); }
+  80% { transform: scale(0.98); }
+  90% { transform: scale(1.14); }
+}
+#wb-foyege-credit a.wb-credit-star:hover,
+#wb-foyege-credit a.wb-credit-star:focus-visible {
+  background: rgba(255, 140, 156, 0.22);
+  border-color: #FFB3BC;
+  color: #FFE7E9 !important;
+}
+#wb-foyege-credit a.wb-credit-star:hover .wb-credit-heart,
+#wb-foyege-credit a.wb-credit-star:focus-visible .wb-credit-heart { color: #FFB3BC; }
 #wb-foyege-credit .wb-credit-foot {
   display: flex !important;
   align-items: center;
@@ -1070,10 +1113,13 @@ html:has(#wb-foyege-credit)::after { content: none !important; }
   color: #FFD3A3 !important;
   border-bottom-color: rgba(247, 190, 130, 0.55);
 }
-@media (prefers-reduced-motion: reduce) { #wb-foyege-credit { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  #wb-foyege-credit { transition: none !important; }
+  #wb-foyege-credit .wb-credit-heart { animation: none !important; }
+}
 '''
 # 角标静态兜底文案与版本号来自真源（design_generated.py）
-old_credit = 'content: "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A v0.1.1";'
+old_credit = 'content: "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ 喜欢就点个 Star\\A v0.1.1";'
 assert old_credit in comp, 'comp 中的角标 content 锚点未命中'
 # CREDIT_CSS_CONTENT 内含 CSS 的 \A 换行转义，直接嵌入字符串，不能经 json.dumps 二次转义
 safe_credit = CREDIT_CSS_CONTENT.replace('"', '\\"')

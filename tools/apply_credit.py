@@ -18,13 +18,14 @@
 """
 import argparse
 import json
+import os
 import sys
 import urllib.request
 
 import websocket
 
 from design_generated import (
-    CREDIT_TITLE, PKG, REGISTRY_LATEST, PKG_URL, RELEASES_URL, SOCIALS, VERSION,
+    CREDIT_TITLE, PKG, REGISTRY_LATEST, PKG_URL, RELEASES_URL, SOCIALS, GITHUB, VERSION,
 )
 
 CDP_PORTS = (9333, 9230)  # 9333 为改端口后的目标；9230 兼容尚未换端口的旧启动实例
@@ -40,10 +41,19 @@ def detect_cdp():
         except Exception:
             continue
     sys.exit("未找到 WorkBuddy 的 CDP 端口（已试 9333 / 9230）")
-SLOT_CSS = (
-    "/home/user/.workbuddy/appearance-resources/"
-    "theme-tpnzvm-1798192025000/skin.v2.css"
-)
+def find_slot_css():
+    """定位已安装本皮肤的主题槽位 CSS（~/.workbuddy/appearance-resources/theme-tpnzvm-*/skin.v2.css）。"""
+    res = os.path.expanduser("~/.workbuddy/appearance-resources")
+    names = sorted(os.listdir(res)) if os.path.isdir(res) else []
+    slots = [n for n in names if n.startswith("theme-tpnzvm-")]
+    ours = [n for n in slots if os.path.exists(os.path.join(res, n, ".patronus-night"))]
+    for name in ours + slots:
+        path = os.path.join(res, name, "skin.v2.css")
+        if os.path.exists(path) and "patronus-night" in open(path, encoding="utf-8").read():
+            return path
+    sys.exit("未找到已安装的 patronus-night 槽位（先运行 packages/workbuddy/install.mjs 或 install.sh）")
+
+
 BADGE_ID = "wb-foyege-credit"
 # VERSION / PKG / REGISTRY_LATEST / PKG_URL / RELEASES_URL / SOCIALS / CREDIT_TITLE
 # 均来自 design_generated.py（由父库 design/brand.json 同步生成，勿在此硬编码）。
@@ -56,9 +66,20 @@ def build_dom():
         f'<span class="wb-credit-url">{url}</span></a>'
         for label, url, href, title in SOCIALS
     )
+    # GitHub 仓库入口 + 引导点 Star 的心形按钮（同 href，一点打开仓库页）
+    gh_row = (
+        f'<a class="wb-credit-row" href="{GITHUB["href"]}" target="_blank" rel="noopener noreferrer" title="{GITHUB["title"]}">'
+        f'<span class="wb-credit-site">{GITHUB["label"]}</span>'
+        f'<span class="wb-credit-url">{GITHUB["url"]}</span></a>'
+    )
+    star = (
+        f'<a class="wb-credit-star" href="{GITHUB["href"]}" target="_blank" rel="noopener noreferrer" title="{GITHUB["starTitle"]}">'
+        f'<span class="wb-credit-heart" aria-hidden="true">♥</span>'
+        f'<span class="wb-credit-star-text">{GITHUB["starText"]}</span></a>'
+    )
     return (
         f'<div id="{BADGE_ID}" data-plugin="patronus-night">'
-        f'<div class="wb-credit-title">{CREDIT_TITLE}</div>{rows}'
+        f'<div class="wb-credit-title">{CREDIT_TITLE}</div>{rows}{gh_row}{star}'
         f'<div class="wb-credit-foot">'
         f'<span class="wb-credit-ver">v{VERSION}</span>'
         f'<button type="button" class="wb-credit-check" data-wb-check title="检查 npm 上的最新版本">检查更新</button>'
@@ -88,7 +109,7 @@ def main():
                 return m.get("result", {})
 
     if not args.rollback:
-        css = open(SLOT_CSS, encoding="utf-8").read()
+        css = open(find_slot_css(), encoding="utf-8").read()
         assert CREDIT_TITLE in css and "#wb-foyege-credit" in css, "槽位 CSS 不是最新版，请先运行 gen_skin.py + install.sh"
         # 1) 热替换 adoptedStyleSheets[0]
         r1 = ev("(function(){var a=document.adoptedStyleSheets||[];if(!a.length)return 'no-sheet';"

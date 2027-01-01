@@ -11,7 +11,6 @@ patronus-night/
 ├── theme.json                  # 主题元信息（版本、配色、平台注册）
 ├── preview/
 │   ├── index.html              # 三方案可交互 demo（方案 A = 当前皮肤）
-│   ├── cover.png               # README 封面（demo 截图）
 │   ├── wallpaper.png           # 封面壁纸（= wall-1）
 │   ├── patronus.jpg            # 守护神头像裁图
 │   └── wallpapers/wall-1..4.png  # 轮播用 4 张无水印壁纸（3840×2158）

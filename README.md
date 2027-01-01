@@ -24,6 +24,10 @@
 - 本仓库所有脚本运行时只读自带的 `design_generated.py`，**不依赖父库路径**（`/media/vdc` 未挂载也能正常工作）。
 - 校验漂移：`python3 tools/build.py --check`（在父库执行）。
 
+**父库（资产真源）路径**
+- GitHub：<https://github.com/EvilJoker/foyege-malfoy-theme>
+- 本地：`/media/vdc/github/foyege-malfoy-theme`
+
 ## 壁纸轮播
 
 皮肤用纯 CSS 在 `.teams-container` 上做 4 张壁纸轮播（无需 JS、无需常驻进程，重启后自动运行）：

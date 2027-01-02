@@ -6,7 +6,7 @@
 本文件随 WorkBuddy 皮肤仓库一并分发，运行时零外部依赖（不读共享存储）。
 改资产时：在父库改 design/*.json → 跑 python3 tools/build.py --sync。
 """
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 CREDIT_TITLE = "FOYEGE · 作者主页"
 PKG = "dsh-theme-malfoy"
 REGISTRY_LATEST = "https://registry.npmjs.org/dsh-theme-malfoy/latest"
@@ -30,7 +30,7 @@ SOCIALS = [
 ]
 
 # html::after 静态兜底角标文案（每站点一行 + 版本号）
-CREDIT_CSS_CONTENT = "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ 喜欢就点个 Star\\A v0.1.2"
+CREDIT_CSS_CONTENT = "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ 喜欢就点个 Star\\A v0.1.3"
 
 # 调色板（供皮肤生成脚本引用，避免与父库漂移）
 PALETTE = {

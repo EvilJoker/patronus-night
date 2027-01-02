@@ -955,14 +955,14 @@ html, body {
 
 /* author credit badge in the bottom-right of the wallpaper (never baked into PNG).
    Each homepage occupies its own line, followed by the GitHub row and a heart pill
-   that asks for a GitHub Star, plus skin version v0.1.2. Skins are CSS-only,
+   that asks for a GitHub Star, plus skin version v0.1.3. Skins are CSS-only,
    so html::after is the static fallback (one line per site, quiet text reminder,
    no pointer events); when tools/apply_credit.py injects the real clickable DOM
    #wb-foyege-credit, :has() hides the fallback so every line becomes a one-click
    link, the heart pill jumps to the repo, and the "Check for updates" button
    becomes available. */
 html::after {
-  content: "FOYEGE · 作者主页\A B站 space.bilibili.com/1383971575\A YouTube @Fo_yege1664\A X x.com/Foyege24\A GitHub github.com/EvilJoker/patronus-night\A ♥ 喜欢就点个 Star\A v0.1.2";
+  content: "FOYEGE · 作者主页\A B站 space.bilibili.com/1383971575\A YouTube @Fo_yege1664\A X x.com/Foyege24\A GitHub github.com/EvilJoker/patronus-night\A ♥ 喜欢就点个 Star\A v0.1.3";
   position: fixed !important;
   right: 24px !important;
   bottom: 68px !important;
@@ -1119,12 +1119,12 @@ html:has(#wb-foyege-credit)::after { content: none !important; }
 }
 '''
 # 角标静态兜底文案与版本号来自真源（design_generated.py）
-old_credit = 'content: "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ 喜欢就点个 Star\\A v0.1.2";'
+old_credit = 'content: "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ 喜欢就点个 Star\\A v0.1.3";'
 assert old_credit in comp, 'comp 中的角标 content 锚点未命中'
 # CREDIT_CSS_CONTENT 内含 CSS 的 \A 换行转义，直接嵌入字符串，不能经 json.dumps 二次转义
 safe_credit = CREDIT_CSS_CONTENT.replace('"', '\\"')
 comp = comp.replace(old_credit, f'content: "{safe_credit}";', 1)
-comp = comp.replace('plus skin version v0.1.2.', f'plus skin version v{VERSION}.', 1)
+comp = comp.replace('plus skin version v0.1.3.', f'plus skin version v{VERSION}.', 1)
 lines.append(comp)
 css = '\n'.join(lines)
 

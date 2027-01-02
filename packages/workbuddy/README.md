@@ -13,7 +13,6 @@
 | `assets/custom/patronus-avatar.jpg` | 守护神头像（助手形象槽位） |
 | `install.mjs` | 跨平台安装器（npm 包 `patronus-night` 的 CLI）：写入槽位 + 热应用 + 启动缓存 + 可点击角标，支持 `--restore` |
 | `install.sh` / `uninstall.sh` | 早期 Linux 槽位写入 / 清理脚本（仅写文件，不含热应用） |
-| `dist/patronus-night-workbuddy.zip` | 可移植包（相对路径版，留档） |
 
 外观列表里的名称沿用官方免费主题「庄周捕蝶」，这是 WorkBuddy 的限制，原因见根 README 的安装说明。
 

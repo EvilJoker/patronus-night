@@ -38,7 +38,7 @@
   "bugs": {
     "url": "https://github.com/EvilJoker/patronus-night/issues"
   },
-  "author": "FOYEGE (Ashton Sun)",
+  "author": "FOYEGE",
   "engines": {
     "node": ">=22"
   },

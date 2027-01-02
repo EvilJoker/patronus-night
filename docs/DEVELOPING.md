@@ -21,8 +21,7 @@ patronus-night/
 │   ├── install.mjs             # 跨平台安装器（npm 包 CLI 入口；Node.js 22+，零依赖）
 │   ├── install.sh / uninstall.sh  # 早期 Linux 版槽位写入 / 清理脚本（Bash + Python 3）
 │   ├── skin.v2.css             # 皮肤样式（相对资源路径）
-│   ├── assets/custom/          # 壁纸与头像
-│   └── dist/patronus-night-workbuddy.zip  # 可移植包（留档）
+│   └── assets/custom/          # 壁纸与头像
 ├── docs/DEVELOPING.md          # 本文件
 └── tools/
     ├── gen_skin.py             # 由官方底稿 CSS 生成 skin.v2.css

@@ -42,7 +42,7 @@ const CDP_PORTS = [ENV_DEBUG_PORT, 9222, 9333, 9230].filter((p) => Number.isInte
 // 作者角标数据。真源在父库 foyege-malfoy-theme 的 design/brand.json
 // （tools/build.py 会同步到 tools/design_generated.py；改版本或链接时两处一起改）。
 const CREDIT = {
-  VERSION: '0.2.0',
+  VERSION: '0.3.0',
   CREDIT_TITLE: 'FOYEGE · 作者主页',
   PKG: 'patronus-night',
   REGISTRY_LATEST: 'https://registry.npmjs.org/patronus-night/latest',

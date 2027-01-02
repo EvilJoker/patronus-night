@@ -1,6 +1,6 @@
 {
   "name": "patronus-night",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "守护神·夜幕 — WorkBuddy 桌面皮肤：四张 4K 壁纸轮播、夜幕配色与作者角标，一条 npx 命令安装",
   "type": "module",
   "license": "MIT",

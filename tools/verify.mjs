@@ -49,6 +49,12 @@ ok(!files.some((f) => f.includes('dist/')), 'npm 包不应包含 dist/ 留档 zi
 
 ok(css.includes('patronus-night'), 'skin.v2.css 不是「守护神·夜幕」皮肤');
 ok(css.includes(`v${pkg.version}`), `skin.v2.css 静态角标版本未对齐 v${pkg.version}`);
+ok(css.includes('.wb-credit-lang-btn') && css.includes('wb-credit-langs'), 'skin.v2.css 缺少角标语言切换样式');
+ok(css.includes('html:lang(en):not(:has(#wb-foyege-credit))::after'), 'skin.v2.css 缺少英文静态兜底角标');
+ok(install.includes('dsh-theme-malfoy-credit-lang') === false && install.includes("'patronus-night-credit-lang'"), 'install.mjs 缺少角标语言偏好存储键');
+ok(install.includes('FOYEGE · Author Links') && install.includes('Check for updates'), 'install.mjs 缺少英文角标文案');
+ok(install.includes('Love it? Star it') && install.includes('Bilibili'), 'install.mjs 缺少英文点 Star/站点文案');
+ok(!/data-wb-lang=\"\$\{lang\}\"/.test(install) && install.includes('data-wb-credit-lang=\"${lang}\"'), '角标根节点语言属性不能与按钮的 data-wb-lang 重名（会劫持 closest 命中）');
 
 const refs = [...new Set([...css.matchAll(/\.\/assets\/custom\/([A-Za-z0-9._-]+)/g)].map((m) => m[1]))];
 ok(refs.length > 0, 'skin.v2.css 未引用任何自定义资源');

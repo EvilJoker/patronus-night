@@ -88,8 +88,9 @@ patronus-night/
 
 ### 作者角标的两层形态
 
-- **静态兜底**（纯 CSS，`html::after` 伪元素）：低透明度文本，含标题、各站点地址、GitHub、♥ 喜欢就点个 Star、版本号；不可点击。文案由父库 `build.py` 的 `wb_credit_lines()` 生成到 `CREDIT_CSS_CONTENT`。
+- **静态兜底**（纯 CSS，`html::after` 伪元素）：低透明度文本，含标题、各站点地址、GitHub、♥ 喜欢就点个 Star、版本号；不可点击。文案由父库 `build.py` 的 `wb_credit_lines()` 生成到 `CREDIT_CSS_CONTENT`。若页面声明 `lang="en"` 且没有可点击 DOM，`html:lang(en):not(:has(#wb-foyege-credit))::after` 会换成英文版（`CREDIT_CSS_CONTENT_EN`，Bilibili / Love it? Star it）。
 - **可点击版**：`install.mjs`（或 Linux 的 `tools/apply_credit.py`）注入 DOM `#wb-foyege-credit`，每行是一个 `<a>`，心心胶囊 `.wb-credit-star` 与 GitHub 行指向同一仓库链接，带 `@keyframes wb-credit-heartbeat` 心跳（`prefers-reduced-motion` 时静止）；「检查更新」点击时请求 npm registry 对比 npm 包 `patronus-night` 的最新版本。CSS 中 `html:has(#wb-foyege-credit)::after { content: none !important }` 自动隐藏静态兜底，避免重复。
+- **中 / 英语言切换**：角标底部有「中文 / EN」两个按钮（`.wb-credit-langs` 组内的 `.wb-credit-lang-btn`，选中态 `aria-pressed="true"`）。初始语言跟随 `navigator.language`（zh 开头为中文，其余英文）；用户点击后写入 `localStorage` 的 `patronus-night-credit-lang`，之后以手动选择为准。切换会重绘整张角标的文案（标题、站点名、点 Star、检查更新按钮、检查结果与链接 title），不改变安装流程，也不改主题槽位文件。
 
 ## 重新生成皮肤
 

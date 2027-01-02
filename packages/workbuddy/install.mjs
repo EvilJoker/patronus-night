@@ -48,8 +48,14 @@ const CREDIT = {
   REGISTRY_LATEST: 'https://registry.npmjs.org/patronus-night/latest',
   PKG_URL: 'https://www.npmjs.com/package/patronus-night',
   RELEASES_URL: 'https://github.com/EvilJoker/patronus-night/releases',
+  // [label, url, href, title]；英文版见 SOCIALS_EN（站点名 Bilibili 等）
   SOCIALS: [
     ['B站', 'space.bilibili.com/1383971575', 'https://space.bilibili.com/1383971575', 'FOYEGE · 哔哩哔哩'],
+    ['YouTube', '@Fo_yege1664', 'https://www.youtube.com/@Fo_yege1664', 'FOYEGE · YouTube'],
+    ['X', 'x.com/Foyege24', 'https://x.com/Foyege24', 'FOYEGE · X'],
+  ],
+  SOCIALS_EN: [
+    ['Bilibili', 'space.bilibili.com/1383971575', 'https://space.bilibili.com/1383971575', 'FOYEGE · Bilibili'],
     ['YouTube', '@Fo_yege1664', 'https://www.youtube.com/@Fo_yege1664', 'FOYEGE · YouTube'],
     ['X', 'x.com/Foyege24', 'https://x.com/Foyege24', 'FOYEGE · X'],
   ],
@@ -59,7 +65,44 @@ const CREDIT = {
     href: 'https://github.com/EvilJoker/patronus-night',
     title: 'EvilJoker/patronus-night · GitHub',
     starText: '喜欢就点个 Star',
+    starTextEn: 'Love it? Star it',
     starTitle: '打开 GitHub 为「守护神·夜幕」点一个 Star',
+    starTitleEn: 'Open GitHub and star Patronus Night',
+  },
+  // 角标中 / 英两套界面文案（真源：父库 design/brand.json 的 i18n）
+  I18N: {
+    zh: {
+      creditTitle: 'FOYEGE · 作者主页',
+      check: '检查更新',
+      checkTitle: '检查 npm 上的最新版本',
+      checking: '检查中…',
+      latest: '已是最新版本',
+      newVersion: '发现新版本 v{latest} · ',
+      updateLink: '前往更新',
+      failed: '检查失败 · ',
+      releasesLink: '查看发布页',
+      langGroup: '切换角标语言',
+      langZh: '中文',
+      langEn: 'EN',
+      langZhTitle: '切换为中文',
+      langEnTitle: 'Switch to English',
+    },
+    en: {
+      creditTitle: 'FOYEGE · Author Links',
+      check: 'Check for updates',
+      checkTitle: 'Check the latest version on npm',
+      checking: 'Checking…',
+      latest: "You're up to date",
+      newVersion: 'New version v{latest} · ',
+      updateLink: 'Update now',
+      failed: 'Check failed · ',
+      releasesLink: 'View releases',
+      langGroup: 'Switch badge language',
+      langZh: '中文',
+      langEn: 'EN',
+      langZhTitle: '切换为中文',
+      langEnTitle: 'Switch to English',
+    },
   },
 };
 
@@ -243,10 +286,12 @@ const sheetExpr = (css) =>
   `if(a.length){var n=Array.from(a);n[0]=s;document.adoptedStyleSheets=n;}else{document.adoptedStyleSheets=[s];}` +
   `return JSON.stringify({rules:s.cssRules.length});})()`;
 
-function buildDom() {
+function buildDom(lang = 'zh') {
   const c = CREDIT;
   const g = c.GITHUB;
-  const rows = c.SOCIALS.map(
+  const t = c.I18N[lang] || c.I18N.zh;
+  const socials = lang === 'en' ? c.SOCIALS_EN : c.SOCIALS;
+  const rows = socials.map(
     ([label, url, href, title]) =>
       `<a class="wb-credit-row" href="${href}" target="_blank" rel="noopener noreferrer" title="${title}">` +
       `<span class="wb-credit-site">${label}</span><span class="wb-credit-url">${url}</span></a>`,
@@ -254,14 +299,20 @@ function buildDom() {
   const ghRow =
     `<a class="wb-credit-row" href="${g.href}" target="_blank" rel="noopener noreferrer" title="${g.title}">` +
     `<span class="wb-credit-site">${g.label}</span><span class="wb-credit-url">${g.url}</span></a>`;
+  const starText = lang === 'en' ? g.starTextEn : g.starText;
+  const starTitle = lang === 'en' ? g.starTitleEn : g.starTitle;
   const star =
-    `<a class="wb-credit-star" href="${g.href}" target="_blank" rel="noopener noreferrer" title="${g.starTitle}">` +
-    `<span class="wb-credit-heart" aria-hidden="true">♥</span><span class="wb-credit-star-text">${g.starText}</span></a>`;
+    `<a class="wb-credit-star" href="${g.href}" target="_blank" rel="noopener noreferrer" title="${starTitle}">` +
+    `<span class="wb-credit-heart" aria-hidden="true">♥</span><span class="wb-credit-star-text">${starText}</span></a>`;
   return (
-    `<div id="${BADGE_ID}" data-plugin="patronus-night">` +
-    `<div class="wb-credit-title">${c.CREDIT_TITLE}</div>${rows}${ghRow}${star}` +
+    `<div id="${BADGE_ID}" data-plugin="patronus-night" data-wb-credit-lang="${lang}">` +
+    `<div class="wb-credit-title">${t.creditTitle}</div>${rows}${ghRow}${star}` +
     `<div class="wb-credit-foot"><span class="wb-credit-ver">v${c.VERSION}</span>` +
-    `<button type="button" class="wb-credit-check" data-wb-check title="检查 npm 上的最新版本">检查更新</button></div>` +
+    `<span class="wb-credit-langs" role="group" aria-label="${t.langGroup}">` +
+    `<button type="button" class="wb-credit-lang-btn" data-wb-lang="zh" aria-pressed="${lang === 'zh'}" title="${t.langZhTitle}">${t.langZh}</button>` +
+    `<button type="button" class="wb-credit-lang-btn" data-wb-lang="en" aria-pressed="${lang === 'en'}" title="${t.langEnTitle}">${t.langEn}</button>` +
+    `</span>` +
+    `<button type="button" class="wb-credit-check" data-wb-check title="${t.checkTitle}">${t.check}</button></div>` +
     `<div class="wb-credit-status" aria-live="polite" hidden></div></div>`
   );
 }
@@ -270,24 +321,57 @@ function badgeExpr() {
   const c = CREDIT;
   return `(function(){
     var el=document.getElementById(${JSON.stringify(BADGE_ID)}); if(el) el.remove();
-    var d=document.createElement('div'); d.innerHTML=${JSON.stringify(buildDom())};
+    var d=document.createElement('div'); d.innerHTML=${JSON.stringify(buildDom('zh'))};
     el=d.firstElementChild; document.body.append(el);
     var V=${JSON.stringify(c.VERSION)};
+    var I18N=${JSON.stringify(c.I18N)};
+    var LANG_KEY='patronus-night-credit-lang';
+    function readStored(){ try{ var v=localStorage.getItem(LANG_KEY); return v==='zh'||v==='en'?v:null; }catch(e){ return null; } }
+    function sysLang(){ return /^zh/i.test(String((navigator && navigator.language) || '')) ? 'zh' : 'en'; }
+    var lang=readStored()||sysLang();
+    function T(key, extra){ var s=(I18N[lang]&&I18N[lang][key])||I18N.zh[key]||''; if(extra && extra.latest!==undefined) s=s.replace('{latest}', String(extra.latest)); return s; }
+    function render(){
+      var g=${JSON.stringify(c.GITHUB)};
+      var socials=lang==='en'?${JSON.stringify(c.SOCIALS_EN)}:${JSON.stringify(c.SOCIALS)};
+      var rows=socials.map(function(r){
+        return '<a class="wb-credit-row" href="'+r[2]+'" target="_blank" rel="noopener noreferrer" title="'+r[3]+'">'+
+          '<span class="wb-credit-site">'+r[0]+'</span><span class="wb-credit-url">'+r[1]+'</span></a>';
+      }).join('');
+      var gh='<a class="wb-credit-row" href="'+g.href+'" target="_blank" rel="noopener noreferrer" title="'+g.title+'">'+
+        '<span class="wb-credit-site">'+g.label+'</span><span class="wb-credit-url">'+g.url+'</span></a>';
+      var starText=lang==='en'?g.starTextEn:g.starText;
+      var starTitle=lang==='en'?g.starTitleEn:g.starTitle;
+      var star='<a class="wb-credit-star" href="'+g.href+'" target="_blank" rel="noopener noreferrer" title="'+starTitle+'">'+
+        '<span class="wb-credit-heart" aria-hidden="true">♥</span><span class="wb-credit-star-text">'+starText+'</span></a>';
+      el.setAttribute('data-wb-credit-lang', lang);
+      el.innerHTML='<div class="wb-credit-title">'+T('creditTitle')+'</div>'+rows+gh+star+
+        '<div class="wb-credit-foot"><span class="wb-credit-ver">v'+V+'</span>'+
+        '<span class="wb-credit-langs" role="group" aria-label="'+T('langGroup')+'">'+
+        '<button type="button" class="wb-credit-lang-btn" data-wb-lang="zh" aria-pressed="'+(lang==='zh')+'" title="'+T('langZhTitle')+'">'+T('langZh')+'</button>'+
+        '<button type="button" class="wb-credit-lang-btn" data-wb-lang="en" aria-pressed="'+(lang==='en')+'" title="'+T('langEnTitle')+'">'+T('langEn')+'</button>'+
+        '</span>'+
+        '<button type="button" class="wb-credit-check" data-wb-check title="'+T('checkTitle')+'">'+T('check')+'</button></div>'+
+        '<div class="wb-credit-status" aria-live="polite" hidden></div>';
+    }
     function cmp(a,b){var pa=String(a).split('.').map(function(n){return parseInt(n,10)||0}),pb=String(b).split('.').map(function(n){return parseInt(n,10)||0});
       for(var i=0;i<Math.max(pa.length,pb.length);i++){var d=(pa[i]||0)-(pb[i]||0); if(d) return d} return 0;}
+    render();
     el.addEventListener('click', async function(e){
+      var lb=e.target && e.target.closest && e.target.closest('[data-wb-lang]');
+      if(lb){ var n=lb.getAttribute('data-wb-lang'); if(n==='zh'||n==='en'){ lang=n; try{localStorage.setItem(LANG_KEY,n)}catch(_){} render(); } return; }
       var btn=e.target && e.target.closest && e.target.closest('[data-wb-check]');
       if(!btn) return;
       var st=el.querySelector('.wb-credit-status');
-      btn.disabled=true; st.hidden=false; st.textContent='检查中…';
+      if(!st) return;
+      btn.disabled=true; st.hidden=false; st.textContent=T('checking');
       try{
         var resp=await fetch(${JSON.stringify(c.REGISTRY_LATEST)},{cache:'no-store'});
         if(!resp.ok) throw new Error('HTTP '+resp.status);
         var data=await resp.json(); var latest=String(data.version||'');
-        if(cmp(latest,V)>0){ st.innerHTML='发现新版本 v'+latest+' · <a href="'+${JSON.stringify(c.PKG_URL)}+'" target="_blank" rel="noopener noreferrer">前往更新</a>'; }
-        else st.textContent='已是最新版本';
+        if(cmp(latest,V)>0){ st.innerHTML=T('newVersion',{latest:latest})+'<a href="'+${JSON.stringify(c.PKG_URL)}+'" target="_blank" rel="noopener noreferrer">'+T('updateLink')+'</a>'; }
+        else st.textContent=T('latest');
       }catch(err){
-        st.innerHTML='检查失败 · <a href="'+${JSON.stringify(c.RELEASES_URL)}+'" target="_blank" rel="noopener noreferrer">查看发布页</a>';
+        st.innerHTML=T('failed')+'<a href="'+${JSON.stringify(c.RELEASES_URL)}+'" target="_blank" rel="noopener noreferrer">'+T('releasesLink')+'</a>';
       }finally{ btn.disabled=false; }
     });
     return JSON.stringify({links:el.querySelectorAll('a').length});

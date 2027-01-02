@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from design_generated import CREDIT_CSS_CONTENT, VERSION  # 由父库 design/brand.json 同步生成
+from design_generated import CREDIT_CSS_CONTENT, CREDIT_CSS_CONTENT_EN, VERSION  # 由父库 design/brand.json 同步生成
 
 THEME_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = THEME_DIR / "packages" / "workbuddy"
@@ -980,6 +980,11 @@ html::after {
   opacity: 0.62;
   pointer-events: none !important;
 }
+/* English fallback text: shown only when the document declares lang="en" and
+   the clickable badge is absent (browser language is detected by the script). */
+html:lang(en):not(:has(#wb-foyege-credit))::after {
+  content: "FOYEGE · Author Links\A Bilibili space.bilibili.com/1383971575\A YouTube @Fo_yege1664\A X x.com/Foyege24\A GitHub github.com/EvilJoker/patronus-night\A ♥ Love it? Star it\A v0.2.0";
+}
 html:has(#wb-foyege-credit)::after { content: none !important; }
 
 /* clickable DOM credit (injected by tools/inject_credit.py): one line per site,
@@ -1074,6 +1079,31 @@ html:has(#wb-foyege-credit)::after { content: none !important; }
   font-size: 9px;
 }
 #wb-foyege-credit .wb-credit-ver { letter-spacing: 0.06em; opacity: 0.7; }
+#wb-foyege-credit .wb-credit-langs { display: inline-flex !important; align-items: center; gap: 4px; }
+#wb-foyege-credit .wb-credit-lang-btn {
+  appearance: none;
+  border: 1px solid rgba(247, 190, 130, 0.4);
+  border-radius: 999px;
+  background: rgba(247, 190, 130, 0.08);
+  color: #FFD3A3;
+  font: 400 9px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  padding: 1px 6px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+#wb-foyege-credit .wb-credit-lang-btn:hover,
+#wb-foyege-credit .wb-credit-lang-btn:focus-visible {
+  background: rgba(247, 190, 130, 0.22);
+  border-color: #FFD3A3;
+}
+#wb-foyege-credit .wb-credit-lang-btn[aria-pressed="true"] {
+  background: rgba(247, 190, 130, 0.24);
+  border-color: #FFD3A3;
+  opacity: 1;
+  font-weight: 600;
+}
 #wb-foyege-credit .wb-credit-check {
   appearance: none;
   border: 1px solid rgba(247, 190, 130, 0.4);
@@ -1124,6 +1154,11 @@ assert old_credit in comp, 'comp 中的角标 content 锚点未命中'
 # CREDIT_CSS_CONTENT 内含 CSS 的 \A 换行转义，直接嵌入字符串，不能经 json.dumps 二次转义
 safe_credit = CREDIT_CSS_CONTENT.replace('"', '\\"')
 comp = comp.replace(old_credit, f'content: "{safe_credit}";', 1)
+# 英文静态兜底文案（html:lang(en) 变体）
+old_credit_en = 'content: "FOYEGE · Author Links\\A Bilibili space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ Love it? Star it\\A v0.2.0";'
+assert old_credit_en in comp, 'comp 中的英文角标 content 锚点未命中'
+safe_credit_en = CREDIT_CSS_CONTENT_EN.replace('"', '\\"')
+comp = comp.replace(old_credit_en, f'content: "{safe_credit_en}";', 1)
 comp = comp.replace('plus skin version v0.2.0.', f'plus skin version v{VERSION}.', 1)
 lines.append(comp)
 css = '\n'.join(lines)

@@ -20,17 +20,64 @@ GITHUB = {
     "href": "https://github.com/EvilJoker/patronus-night",
     "title": "EvilJoker/patronus-night · GitHub",
     "starText": "喜欢就点个 Star",
-    "starTitle": "打开 GitHub 为「守护神·夜幕」点一个 Star"
+    "starTextEn": "Love it? Star it",
+    "starTitle": "打开 GitHub 为「守护神·夜幕」点一个 Star",
+    "starTitleEn": "Open GitHub and star Patronus Night"
 }
 
+# 中文（默认）作者主页行：label 沿用旧文案（B站）
 SOCIALS = [
     ("B站", "space.bilibili.com/1383971575", "https://space.bilibili.com/1383971575", "FOYEGE · 哔哩哔哩"),
     ("YouTube", "@Fo_yege1664", "https://www.youtube.com/@Fo_yege1664", "FOYEGE · YouTube"),
     ("X", "x.com/Foyege24", "https://x.com/Foyege24", "FOYEGE · X"),
 ]
 
-# html::after 静态兜底角标文案（每站点一行 + 版本号）
+# 英文作者主页行：label 用 labelEn（Bilibili），文案见 I18N["en"]
+SOCIALS_EN = [
+    ("Bilibili", "space.bilibili.com/1383971575", "https://space.bilibili.com/1383971575", "FOYEGE · Bilibili"),
+    ("YouTube", "@Fo_yege1664", "https://www.youtube.com/@Fo_yege1664", "FOYEGE · YouTube"),
+    ("X", "x.com/Foyege24", "https://x.com/Foyege24", "FOYEGE · X"),
+]
+
+# 角标中英文两套界面文案（父库 brand.json 的 i18n）
+I18N = {
+    "zh": {
+        "creditTitle": "FOYEGE · 作者主页",
+        "check": "检查更新",
+        "checkTitle": "检查 npm 上的最新版本",
+        "checking": "检查中…",
+        "latest": "已是最新版本",
+        "newVersion": "发现新版本 v{latest} · ",
+        "updateLink": "前往更新",
+        "failed": "检查失败 · ",
+        "releasesLink": "查看发布页",
+        "langGroup": "切换角标语言",
+        "langZh": "中文",
+        "langEn": "EN",
+        "langZhTitle": "切换为中文",
+        "langEnTitle": "Switch to English"
+    },
+    "en": {
+        "creditTitle": "FOYEGE · Author Links",
+        "check": "Check for updates",
+        "checkTitle": "Check the latest version on npm",
+        "checking": "Checking…",
+        "latest": "You're up to date",
+        "newVersion": "New version v{latest} · ",
+        "updateLink": "Update now",
+        "failed": "Check failed · ",
+        "releasesLink": "View releases",
+        "langGroup": "Switch badge language",
+        "langZh": "中文",
+        "langEn": "EN",
+        "langZhTitle": "切换为中文",
+        "langEnTitle": "Switch to English"
+    }
+}
+
+# html::after 静态兜底角标文案（每站点一行 + 版本号）；_EN 为英文版
 CREDIT_CSS_CONTENT = "FOYEGE · 作者主页\\A B站 space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ 喜欢就点个 Star\\A v0.2.0"
+CREDIT_CSS_CONTENT_EN = "FOYEGE · 作者主页\\A Bilibili space.bilibili.com/1383971575\\A YouTube @Fo_yege1664\\A X x.com/Foyege24\\A GitHub github.com/EvilJoker/patronus-night\\A ♥ Love it? Star it\\A v0.2.0"
 
 # 调色板（供皮肤生成脚本引用，避免与父库漂移）
 PALETTE = {

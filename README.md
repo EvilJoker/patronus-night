@@ -55,7 +55,7 @@ npx patronus-night --restore
 
 ## 支持作者
 
-完全免费、MIT 开源。喜欢就点个 Star，或者分享给朋友；有问题、有想法直接开 issue。
+完全免费、MIT 开源。做这个皮肤纯粹是出于对 FOYEGE 的马尔福的喜爱，所以也把 FOYEGE 的主页链接内置在了角标里。喜欢就点个 Star，或者分享给朋友；有问题、有需求、有想法，欢迎在 [Issues](https://github.com/EvilJoker/patronus-night/issues) 里留言，后续会持续把更多 FOYEGE 马尔福的照片更新进主题里。
 
 作者主页：[B站](https://space.bilibili.com/1383971575) · [YouTube](https://www.youtube.com/@Fo_yege1664) · [X](https://x.com/Foyege24)
 

@@ -18,7 +18,7 @@
     "release:minor": "bash tools/release.sh minor",
     "release:major": "bash tools/release.sh major",
     "preversion": "npm run check",
-    "version": "node tools/sync-version.mjs && git add theme.json tools/design_generated.py packages/workbuddy/install.mjs packages/workbuddy/skin.v2.css tools/gen_skin.py"
+    "version": "node tools/sync-version.mjs && git add theme.json tools/design_generated.py packages/workbuddy/install.mjs packages/workbuddy/skin.v2.css tools/gen_skin.py preview/cover.png"
   },
   "keywords": [
     "workbuddy",

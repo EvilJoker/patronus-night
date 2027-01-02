@@ -53,7 +53,7 @@ patronus-night/
 - 包名 `patronus-night`：用户安装 / 还原都走 npm——`npx patronus-night`、`npx patronus-night --restore`（也支持 `npm i -g patronus-night` 后直接运行 `patronus-night`）。
 - `package.json` 的 `files` 白名单只打包运行所需文件：`packages/workbuddy/install.mjs`、`packages/workbuddy/skin.v2.css`、`packages/workbuddy/assets/custom/`（4 张壁纸 + 头像）；`preview/`、`dist/`、`tools/`、`docs/` 不进 npm 包。`bin["patronus-night"]` 直接指向 `install.mjs`，要求 Node.js 22+。
 - 自检：`npm run check`（`node --check install.mjs` + `tools/verify.mjs`）校验版本号一致（`package.json` / `theme.json` / `design_generated.py` / `install.mjs`）、npm 包清单、CSS 资源引用与角标链接。
-- 发版：`npm run release:patch|minor|major`（`tools/release.sh`）→ `npm version` 触发 `tools/sync-version.mjs` 把新版本号同步到 `theme.json`、`design_generated.py`、`install.mjs`、`skin.v2.css`、`gen_skin.py` → 打 `vX.Y.Z` tag 并推送 → GitHub Actions `release.yml` 校验 tag/版本、运行自检、发布 npm（优先 OIDC Trusted Publishing，否则仓库 Secret `NPM_TOKEN`）、确认 npm 可见、打包 `.tgz` 并创建 GitHub Release。
+- 发版：`npm run release:patch|minor|major`（`tools/release.sh`）→ `npm version` 触发 `tools/sync-version.mjs` 把新版本号同步到 `theme.json`、`design_generated.py`、`install.mjs`、`skin.v2.css`、`gen_skin.py`，并调用 `tools/sync-cover-version.py` 按 `package.json` 重绘 `preview/cover.png` 右下角角标版本号（封面不再写死版本；需 Pillow，可用 `COVER_PYTHON` 指定解释器，缺失时跳过不阻断发版）→ 打 `vX.Y.Z` tag 并推送 → GitHub Actions `release.yml` 校验 tag/版本、运行自检、发布 npm（优先 OIDC Trusted Publishing，否则仓库 Secret `NPM_TOKEN`）、确认 npm 可见、打包 `.tgz` 并创建 GitHub Release。
 - 版本号需与父库 `design/brand.json` 的 `version` 保持一致（否则父库 `build.py --check` 会报 `design_generated.py` 漂移）。
 - 新包首次发布时 npm 上还没有包设置页，无法先配 Trusted Publisher：首版需先用 npm token（仓库 Secret `NPM_TOKEN` 或本机 `npm publish`）发布，随后到 npm 包设置里绑定 Trusted Publisher（GitHub 仓库 `EvilJoker/patronus-night`、workflow `release.yml`）。
 

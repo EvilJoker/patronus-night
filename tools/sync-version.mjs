@@ -5,6 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,3 +36,10 @@ for (const rel of targets) {
   if (out !== src) fs.writeFileSync(file, out, 'utf8');
 }
 console.log(`版本号已同步：${prev} -> ${next}（${targets.length} 个文件）`);
+
+// 封面角标中的版本号由 Python 脚本按 package.json 重绘，避免写死过期
+const py = process.env.COVER_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+const cover = spawnSync(py, [path.join(ROOT, 'tools/sync-cover-version.py')], { stdio: 'inherit' });
+if (cover.error) {
+  console.warn(`封面版本号同步跳过（${cover.error.message}）`);
+}

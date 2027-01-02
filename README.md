@@ -53,7 +53,7 @@ npx patronus-night --restore
 
 用 DeepSeek Harness（DSH）？同款主题以插件形式提供：[EvilJoker/foyege-malfoy-theme](https://github.com/EvilJoker/foyege-malfoy-theme)。
 
-## 支持作者
+## 支持 FOYEGE
 
 完全免费、MIT 开源。做这个皮肤纯粹是出于对 FOYEGE 的马尔福的喜爱，所以也把 FOYEGE 的主页链接内置在了角标里。喜欢就点个 Star，或者分享给朋友；有问题、有需求、有想法，欢迎在 [Issues](https://github.com/EvilJoker/patronus-night/issues) 里留言，后续会持续把更多 FOYEGE 马尔福的照片更新进主题里。
 
